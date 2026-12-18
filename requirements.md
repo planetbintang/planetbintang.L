@@ -13,3 +13,5 @@
 - GitHub dan GitHub Pages harus menjadi modul internal container putihbiru/planetbintang.L; pembukaan dilakukan melalui address bar internal dengan rute github, github pages, ./, dan /.
 
 - Repository publik dari akun planetbintang dan organisasi github diindeks ke dalam container; setiap repository dibuka sebagai workspace internal dengan visual .L yang sama.
+
+- Wallpaper utama menggunakan gradasi putih-biru; modal pusat akun, repository, Pages, file, browser, dan setting memakai mode desktop fullscreen dengan address bar internal planetbintang.L.
