@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#061a42" />
+  <meta name="description" content="planetbintang/.L — desktop web app bergaya V OS Indonesia." />
+  <title>planetbintang/.L — V OS Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora aurora-one"></div><div class="aurora aurora-two"></div><div class="grid-lines"></div>
+  <main class="os-shell" id="osShell">
+    <header class="topbar">
+      <button class="brand-mark" id="brandButton" aria-label="Tentang planetbintang/.L"><span>✓</span></button>
+      <div class="topbar-status"><span class="status-pill live"><i></i> SISTEM AKTIF</span><span class="status-pill" id="clock">00:00</span><button class="status-icon" data-modal="network" aria-label="Jaringan">◉</button><button class="status-icon" data-modal="sound" aria-label="Suara">◖</button><button class="status-icon power" data-modal="power" aria-label="Daya">⏻</button><button class="avatar" data-modal="account" aria-label="Akun">PB</button></div>
+    </header>
+
+    <section class="hero-copy"><p class="eyebrow">V OS INDONESIA <span>/</span> planetbintang/.L</p><h1>Ruang kerja <em>digital</em><br>yang terasa milikmu.</h1><p class="hero-sub">Buka alat, folder, dan mesin AI dari satu desktop yang tenang.</p></section>
+
+    <section class="search-wrap"><label class="search-box"><span class="search-symbol">⌕</span><input id="globalSearch" autocomplete="off" placeholder="Cari aplikasi, folder, dokumen, atau fungsi…"/><kbd>⌘ K</kbd><button id="clearSearch" aria-label="Bersihkan pencarian">×</button></label><div class="search-results" id="searchResults"></div></section>
+
+    <aside class="launcher glass-panel"><div class="launcher-head"><span class="section-kicker">LAUNCHER</span><button class="mini-action" id="collapseLauncher">−</button></div><nav id="launcherNav"><button class="launcher-tab active" data-section="apps"><span class="tab-icon">▦</span><span>Aplikasi</span><b>12</b></button><button class="launcher-tab" data-section="desktop"><span class="tab-icon">▣</span><span>Desktop</span><b>04</b></button><button class="launcher-tab" data-section="integrations"><span class="tab-icon">⟳</span><span>Integrasi</span><b>08</b></button><button class="launcher-tab" data-section="security"><span class="tab-icon">♢</span><span>Keamanan</span><b>03</b></button><button class="launcher-tab" data-section="terminal"><span class="tab-icon">›_</span><span>Terminal</span><b>01</b></button><button class="launcher-tab" data-section="files"><span class="tab-icon">▱</span><span>File Manager</span><b>16</b></button></nav><div class="launcher-foot"><span class="tiny-dot"></span><span>v 1.0.26</span><button data-modal="settings">⚙</button></div></aside>
+
+    <section class="workspace" id="workspace"><div class="workspace-head"><div><span class="section-kicker" id="workspaceKicker">APLIKASI</span><h2 id="workspaceTitle">Pusat aplikasi</h2></div><div class="workspace-actions"><button class="outline-btn" data-modal="ai">✦ Tanya AI</button><button class="primary-btn" data-modal="files">Buka file manager <span>→</span></button></div></div><div class="app-grid" id="appGrid"></div></section>
+
+    <footer class="footer-bar"><span><i class="tiny-dot"></i> Semua sistem normal</span><span>planetbintang/.L <strong>—</strong> V OS Indonesia</span><span id="storageLabel">Penyimpanan 68%</span></footer>
+  </main>
+  <div class="modal-layer" id="modalLayer" hidden><div class="modal-backdrop" data-close-modal></div><section class="modal-card" id="modalCard" role="dialog" aria-modal="true"><div class="modal-top"><div><span class="section-kicker" id="modalKicker">SYSTEM</span><h2 id="modalTitle">Panel</h2></div><button class="close-modal" data-close-modal>×</button></div><div class="modal-content" id="modalContent"></div></section></div>
+  <script src="app.js"></script>
+</body>
+</html>

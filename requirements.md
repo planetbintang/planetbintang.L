@@ -1,0 +1,11 @@
+# Requirements — planetbintang/.L
+
+- Tampilkan desktop shell yang sangat mirip dengan referensi V OS Indonesia: latar biru bercahaya, ikon status kanan atas, sidebar launcher kiri, search bar, grid aplikasi, dan tombol pengaturan.
+- Sidebar harus memiliki tab fungsional: Aplikasi, Desktop, Integrasi, Keamanan, Terminal, dan File Manager.
+- Semua kartu aplikasi utama membuka modal/workspace masing-masing, dengan konten yang relevan dan ukuran teks yang menyesuaikan isi.
+- Pencarian global mencari aplikasi, folder, dokumen, aksi sistem, dan isi AI demo.
+- Mesin AI lokal harus menerima pertanyaan, menyimpan riwayat di sesi, dan memberi jawaban kontekstual dari katalog sistem.
+- File Manager memakai daftar folder demo planetbintang/.L, navigasi folder, preview metadata, dan aksi CRUD demo.
+- Menu akun serta pengaturan harus bisa dibuka dari ikon kanan atas; pengaturan mencakup tema, suara, koneksi, keamanan, dan daya.
+- UI harus responsif pada desktop/tablet/mobile dan tetap usable ketika modal panjang.
+- Situs harus dapat dibuild sebagai static output untuk GitHub Pages.
