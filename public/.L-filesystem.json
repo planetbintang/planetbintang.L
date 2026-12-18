@@ -88,6 +88,12 @@
       "name": "manus.connector.json",
       "size": "official route",
       "type": "Connector"
+    },
+    {
+      "icon": "⚙",
+      "name": ".L-static-config.json",
+      "size": "fullscreen rules",
+      "type": "Static Config"
     }
   ]
 }
