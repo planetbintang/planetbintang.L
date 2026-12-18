@@ -9,3 +9,5 @@
 - Menu akun serta pengaturan harus bisa dibuka dari ikon kanan atas; pengaturan mencakup tema, suara, koneksi, keamanan, dan daya.
 - UI harus responsif pada desktop/tablet/mobile dan tetap usable ketika modal panjang.
 - Situs harus dapat dibuild sebagai static output untuk GitHub Pages.
+
+- GitHub dan GitHub Pages harus menjadi modul internal container putihbiru/planetbintang.L; pembukaan dilakukan melalui address bar internal dengan rute github, github pages, ./, dan /.

@@ -18,3 +18,6 @@ Mengikuti referensi V OS Indonesia: desktop biru-kaca futuristik, tetapi dibuat 
 
 ## Struktur
 Aplikasi static-first dengan tiga file runtime utama (`index.html`, `styles.css`, `app.js`) agar kompatibel dengan GitHub Pages. Data demo berada di `app.js`, state interaksi berada di browser, dan route manifest tersedia di `public/manus-routes.json`.
+
+## Container akun internal
+GitHub dan GitHub Pages dipresentasikan sebagai workspace internal pada container putihbiru. Address bar memetakan kata kunci dan rute `./github`, `/github`, `github pages`, dan `./github-pages` ke modal/workspace lokal tanpa navigasi keluar. Indeks repository memakai data katalog lokal yang dapat dibuka sebagai detail internal.
