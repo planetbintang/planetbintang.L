@@ -15,3 +15,7 @@
 - Repository publik dari akun planetbintang dan organisasi github diindeks ke dalam container; setiap repository dibuka sebagai workspace internal dengan visual .L yang sama.
 
 - Wallpaper utama menggunakan gradasi putih-biru; modal pusat akun, repository, Pages, file, browser, dan setting memakai mode desktop fullscreen dengan address bar internal planetbintang.L.
+
+- Front description menjelaskan planetbintang.L sebagai pusat akun PUTIHBIRU, repository, browser, AI, dan sistem .L.
+- File Manager memakai public/.L-filesystem.json sebagai sumber filesystem repository .L dan menyediakan tambah folder/unggah file demo melalui sesi.
+- Address bar internal menerima URL/rute GitHub, Pages, settings, browser, config, actions, dan pipeline lalu membuka modal internal yang sesuai.
