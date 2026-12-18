@@ -1,0 +1,21 @@
+{
+  "name": "planetbintang.L static shell",
+  "mode": "fullscreen-overlay",
+  "externalInput": {
+    "searchFallback": "browser-app",
+    "coverUnderlyingBrowser": true,
+    "preserveDesktopSearch": true,
+    "acceptedPatterns": ["https://domain.tld", "http://domain.tld", "domain.tld", "free text query"]
+  },
+  "internalInput": {
+    "prefixes": ["putihbiru://", "./", "/"],
+    "routes": ["github", "github-pages", "files", "settings", "browser", "repo"]
+  },
+  "fullscreen": {
+    "modal": true,
+    "requestFullscreenOnInteraction": true,
+    "safeAreaViewport": true,
+    "internalAddressBar": true
+  },
+  "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+}
