@@ -1,0 +1,166 @@
+{
+  "name": "planetbintang.L app catalog",
+  "source": "GitHub public repositories: planetbintang + github",
+  "apps": [
+    {
+      "id": "notes",
+      "name": "Notes Studio",
+      "category": "Catatan",
+      "source": "GitHub public repository index",
+      "path": "apps/notes/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "sheets",
+      "name": "Data Sheets",
+      "category": "Spreadsheet",
+      "source": "GitHub public repository index",
+      "path": "apps/sheets/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "slides",
+      "name": "Deck Studio",
+      "category": "Presentasi",
+      "source": "GitHub public repository index",
+      "path": "apps/slides/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "kanban",
+      "name": "Kanban Flow",
+      "category": "Manajemen",
+      "source": "GitHub public repository index",
+      "path": "apps/kanban/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "forms",
+      "name": "Form Builder",
+      "category": "Formulir",
+      "source": "GitHub public repository index",
+      "path": "apps/forms/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "database",
+      "name": "Data Vault",
+      "category": "Database",
+      "source": "GitHub public repository index",
+      "path": "apps/database/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "api-client",
+      "name": "API Console",
+      "category": "API client",
+      "source": "GitHub public repository index",
+      "path": "apps/api-client/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "json-studio",
+      "name": "JSON Studio",
+      "category": "JSON editor",
+      "source": "GitHub public repository index",
+      "path": "apps/json-studio/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "markdown",
+      "name": "Markdown Desk",
+      "category": "Dokumentasi",
+      "source": "GitHub public repository index",
+      "path": "apps/markdown/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "diagram",
+      "name": "Diagram Flow",
+      "category": "Diagram",
+      "source": "GitHub public repository index",
+      "path": "apps/diagram/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "image-lab",
+      "name": "Image Lab",
+      "category": "Visual",
+      "source": "GitHub public repository index",
+      "path": "apps/image-lab/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "audio-lab",
+      "name": "Audio Lab",
+      "category": "Audio",
+      "source": "GitHub public repository index",
+      "path": "apps/audio-lab/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "video-lab",
+      "name": "Video Lab",
+      "category": "Video",
+      "source": "GitHub public repository index",
+      "path": "apps/video-lab/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "pdf-tools",
+      "name": "PDF Tools",
+      "category": "PDF utility",
+      "source": "GitHub public repository index",
+      "path": "apps/pdf-tools/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "git-client",
+      "name": "Git Client",
+      "category": "Git workflow",
+      "source": "GitHub public repository index",
+      "path": "apps/git-client/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "repo-explorer",
+      "name": "Repo Explorer",
+      "category": "Repository",
+      "source": "GitHub public repository index",
+      "path": "apps/repo-explorer/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "deploy-pipeline",
+      "name": "Deploy Pipeline",
+      "category": "CI/CD",
+      "source": "GitHub public repository index",
+      "path": "apps/deploy-pipeline/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "data-analyzer",
+      "name": "Data Analyzer",
+      "category": "Analitik",
+      "source": "GitHub public repository index",
+      "path": "apps/data-analyzer/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "backup-center",
+      "name": "Backup Center",
+      "category": "Backup",
+      "source": "GitHub public repository index",
+      "path": "apps/backup-center/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "activity-vault",
+      "name": "Activity Vault",
+      "category": "Aktivitas",
+      "source": "GitHub public repository index",
+      "path": "apps/activity-vault/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    }
+  ]
+}

@@ -3,18 +3,85 @@
   "root": "./",
   "mount": "/",
   "folders": [
-    {"icon":"◫","name":"Dokumen","items":12,"type":"Folder"},
-    {"icon":"▧","name":"Desktop","items":8,"type":"Folder"},
-    {"icon":"◌","name":"Unduhan","items":24,"type":"Folder"},
-    {"icon":"▱","name":"Proyek","items":6,"type":"Folder"},
-    {"icon":"◉","name":"Repositori","items":18,"type":"Folder"},
-    {"icon":"⚙","name":"Pengaturan","items":9,"type":"Folder"}
+    {
+      "icon": "◫",
+      "name": "Dokumen",
+      "items": 12,
+      "type": "Folder"
+    },
+    {
+      "icon": "▧",
+      "name": "Desktop",
+      "items": 8,
+      "type": "Folder"
+    },
+    {
+      "icon": "◌",
+      "name": "Unduhan",
+      "items": 24,
+      "type": "Folder"
+    },
+    {
+      "icon": "▱",
+      "name": "Proyek",
+      "items": 6,
+      "type": "Folder"
+    },
+    {
+      "icon": "◉",
+      "name": "Repositori",
+      "items": 38,
+      "type": "Folder"
+    },
+    {
+      "icon": "⚙",
+      "name": "Pengaturan",
+      "items": 9,
+      "type": "Folder"
+    }
   ],
   "files": [
-    {"icon":"✦","name":"AI Workspace.md","size":"18 KB","type":"Markdown"},
-    {"icon":"◈","name":"Laporan bisnis.pdf","size":"2.4 MB","type":"PDF"},
-    {"icon":"‹›","name":"config.system.json","size":"8 KB","type":"JSON"},
-    {"icon":"◉","name":"github.connectors.json","size":"14 KB","type":"Connector"},
-    {"icon":"▤","name":"pages.pipeline.yml","size":"6 KB","type":"Pipeline"}
+    {
+      "icon": "✦",
+      "name": "AI Workspace.md",
+      "size": "18 KB",
+      "type": "Markdown"
+    },
+    {
+      "icon": "◈",
+      "name": "Laporan bisnis.pdf",
+      "size": "2.4 MB",
+      "type": "PDF"
+    },
+    {
+      "icon": "‹›",
+      "name": "config.system.json",
+      "size": "8 KB",
+      "type": "JSON"
+    },
+    {
+      "icon": "◉",
+      "name": "github.connectors.json",
+      "size": "14 KB",
+      "type": "Connector"
+    },
+    {
+      "icon": "▤",
+      "name": "pages.pipeline.yml",
+      "size": "6 KB",
+      "type": "Pipeline"
+    },
+    {
+      "icon": "▦",
+      "name": ".L-app-catalog.json",
+      "size": "20 apps",
+      "type": "Catalog"
+    },
+    {
+      "icon": "✦",
+      "name": "activity.index.json",
+      "size": "local session",
+      "type": "Activity"
+    }
   ]
 }
