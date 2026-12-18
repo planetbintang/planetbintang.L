@@ -11,3 +11,5 @@
 - Situs harus dapat dibuild sebagai static output untuk GitHub Pages.
 
 - GitHub dan GitHub Pages harus menjadi modul internal container putihbiru/planetbintang.L; pembukaan dilakukan melalui address bar internal dengan rute github, github pages, ./, dan /.
+
+- Repository publik dari akun planetbintang dan organisasi github diindeks ke dalam container; setiap repository dibuka sebagai workspace internal dengan visual .L yang sama.
