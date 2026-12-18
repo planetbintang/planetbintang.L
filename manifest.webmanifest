@@ -1,0 +1,13 @@
+{
+  "name": "planetbintang.L — PUTIHBIRU Desktop",
+  "short_name": "planetbintang.L",
+  "description": "Pusat desktop fullscreen .L dan PUTIHBIRU.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#dff7ff",
+  "theme_color": "#0d65d0",
+  "icons": [{"src":"assets/planetbintang.L.png","sizes":"1591x1205","type":"image/png","purpose":"any maskable"}]
+}
