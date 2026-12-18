@@ -1,0 +1,10 @@
+{
+  "profile": "planetbintang.L-unified",
+  "appliesTo": ["Chrome", "Firefox", "Edge", "Safari", "mobile browsers"],
+  "startPage": "./",
+  "search": "desktop-and-internal-browser",
+  "themeSource": ".L-device-profile.json",
+  "routeSource": "public/manus-routes.json",
+  "filesystemSource": "public/.L-filesystem.json",
+  "repositoryBranch": "io"
+}

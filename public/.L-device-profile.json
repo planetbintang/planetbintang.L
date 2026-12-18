@@ -1,0 +1,46 @@
+{
+  "profile": "planetbintang.L-unified",
+  "version": "1.0.0",
+  "repository": {
+    "name": "planetbintang.L",
+    "owner": "planetbintang",
+    "branch": "io",
+    "shell": "PUTIHBIRU"
+  },
+  "appearance": {
+    "theme": "white-blue-glass",
+    "wallpaper": "linear-gradient(135deg, #f4fdff 0%, #bdeeff 22%, #4eb7f7 54%, #1265d0 100%)",
+    "fontPrimary": "Inter",
+    "fontDisplay": "Space Grotesk",
+    "radius": "20px",
+    "density": "comfortable",
+    "contrast": "standard"
+  },
+  "shell": {
+    "edgeToEdge": true,
+    "fullscreenModal": true,
+    "safeArea": true,
+    "overlayZIndex": 20,
+    "preserveDesktopSearch": true
+  },
+  "browser": {
+    "internalScheme": "putihbiru://",
+    "externalFallback": "browser-app",
+    "addressBar": true,
+    "coverUnderlyingBrowser": true
+  },
+  "filesystem": {
+    "root": "planetbintang.L/",
+    "activityPath": "planetbintang.L/.L-filesystem/Aktivitas",
+    "configPath": "planetbintang.L/.L-device-profile.json"
+  },
+  "compatibility": {
+    "desktop": true,
+    "mobile": true,
+    "tablet": true,
+    "chromium": true,
+    "firefox": true,
+    "safari": true,
+    "offlineFallback": true
+  }
+}

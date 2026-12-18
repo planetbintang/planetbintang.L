@@ -8,3 +8,6 @@ html{width:100%;min-height:100%;background:#dff7ff}body{width:100%;min-height:10
 .repo-runtime-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(173,234,255,.3);border-radius:11px;background:rgba(1,22,59,.42);color:#bfeeff;font:11px ui-monospace,monospace}.repo-runtime-bar b{margin-left:auto;color:#9bf9d8;font:600 10px Inter}.repo-runtime-bar .outline-btn{font:600 10px Inter;padding:7px 9px}.repo-app-frame{width:100%;height:430px;border:1px solid rgba(173,234,255,.35);border-radius:14px;background:#e9fbff;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 @media(max-width:700px){.repo-runtime-bar{flex-wrap:wrap}.repo-runtime-bar b{margin-left:0}.repo-app-frame{height:500px}}
 #manusPrompt{min-height:125px}
+:root{--l-wallpaper:linear-gradient(135deg,#f4fdff 0%,#bdeeff 22%,#4eb7f7 54%,#1265d0 100%);--l-radius:20px;--l-font-primary:Inter;--l-font-display:'Space Grotesk'}
+body{background:var(--l-wallpaper);font-family:var(--l-font-primary),Inter,system-ui,sans-serif}.hero-copy h1,.workspace-head h2,.modal-top h2,.browser-viewport h3{font-family:var(--l-font-display),Inter,sans-serif}.modal-card,.glass-panel{border-radius:var(--l-radius)}
+html[data-l-profile="planetbintang.L-unified"]{background:#dff7ff}

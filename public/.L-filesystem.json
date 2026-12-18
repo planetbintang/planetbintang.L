@@ -94,6 +94,18 @@
       "name": ".L-static-config.json",
       "size": "fullscreen rules",
       "type": "Static Config"
+    },
+    {
+      "icon": "⚙",
+      "name": ".L-device-profile.json",
+      "size": "unified",
+      "type": "Device Profile"
+    },
+    {
+      "icon": "⚙",
+      "name": ".L-browser-config.json",
+      "size": "all browsers",
+      "type": "Browser Profile"
     }
   ]
 }
