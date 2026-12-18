@@ -82,6 +82,12 @@
       "name": "activity.index.json",
       "size": "local session",
       "type": "Activity"
+    },
+    {
+      "icon": "✦",
+      "name": "manus.connector.json",
+      "size": "official route",
+      "type": "Connector"
     }
   ]
 }

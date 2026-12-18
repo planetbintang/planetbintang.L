@@ -161,6 +161,14 @@
       "source": "GitHub public repository index",
       "path": "apps/activity-vault/index.html",
       "storage": "planetbintang.L/.L-filesystem/Aktivitas"
+    },
+    {
+      "id": "manus",
+      "name": "Manus.im",
+      "category": "AI agent resmi",
+      "source": "Official Open App / OAuth connector route",
+      "path": "apps/manus/index.html",
+      "storage": "planetbintang.L/.L-filesystem/Aktivitas"
     }
   ]
 }
