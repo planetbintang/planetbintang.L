@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087ecb">
+<title>ChatGPT · PlanetBintang</title>
+<link rel="stylesheet" href="./tampilan.css">
+</head>
+<body>
+<main class="halaman">
+<header class="kepala"><div class="identitas"><span class="lambang">✦</span><div><strong>ChatGPT</strong><small>INTEGRASI PLANETBINTANG</small></div></div><span class="status" id="statusKoneksi">BELUM TERHUBUNG</span></header>
+<section class="ruang">
+<div class="sambutan"><span class="label">ASISTEN KECERDASAN BUATAN</span><h1>Apa yang ingin Anda kerjakan?</h1><p>Hubungkan layanan backend PlanetBintang untuk memulai percakapan dengan model OpenAI.</p></div>
+<div class="percakapan" id="percakapan" aria-live="polite"><div class="pesan asisten"><b>ChatGPT</b><p>Backend belum dikonfigurasi. Masukkan alamat layanan dan token akses yang diberikan administrator, lalu mulai percakapan.</p></div></div>
+<form class="pengirim" id="formPesan"><textarea id="pesan" rows="2" maxlength="5000" placeholder="Kirim pesan kepada ChatGPT..." required></textarea><button type="submit" id="kirim">Kirim ↑</button></form>
+<div class="catatan">Jawaban AI dapat keliru. Periksa informasi penting sebelum digunakan.</div>
+</section>
+<details class="pengaturan" open><summary>Pengaturan koneksi ChatGPT</summary><div class="bidang"><label for="alamatLayanan">Alamat layanan backend HTTPS</label><input id="alamatLayanan" type="url" placeholder="https://alamat-pekerja-anda.workers.dev/chatgpt" autocomplete="url"><small>Gunakan alamat Cloudflare Worker yang telah diterapkan administrator.</small></div><div class="bidang"><label for="tokenAkses">Token akses layanan</label><input id="tokenAkses" type="password" placeholder="Token akses backend" autocomplete="off"><small>Token hanya digunakan selama sesi ini dan tidak disimpan ke penyimpanan lokal.</small></div><div class="tindakan"><button type="button" class="sekunder" id="ujiKoneksi">Uji koneksi</button><button type="button" class="sekunder" id="hapusRiwayat">Hapus riwayat</button></div></details>
+<footer>planetbintang.io · √ OS Indonesia · PB://</footer>
+</main>
+<script src="./penghubung.js"></script>
+</body>
+</html>
