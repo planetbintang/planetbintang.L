@@ -1,4 +1,5 @@
 (()=>{'use strict';
+// Riwayat percakapan disimpan melalui ruang penyimpanan terisolasi PB://.
 const el=id=>document.getElementById(id),pb=window.PB||null,store=pb?.storage||window.localStorage,KEY='chatgpt.conversations.v3',ENDPOINT='chatgpt.endpoint';
 let conversations=[],activeId=null,aborter=null,sessionToken='',repoCache=[],selectedFile=null;
 try{const data=JSON.parse(store.getItem(KEY)||'[]');if(Array.isArray(data))conversations=data;}catch(_){}
