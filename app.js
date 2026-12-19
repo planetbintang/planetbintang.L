@@ -11,6 +11,7 @@ const apps=[
  {id:"ptlelektronik",name:"PTL ELEKTRONIK",icon:"⌁",meta:"Sistem elektronik",type:'Fitur',modal:'fitur',route:"pb://ptlelektronik/"},
  {id:"vendordomain",name:"VENDORDOMAIN",icon:"◎",meta:"Domain, DNS, hosting",type:'Fitur',modal:'fitur',route:"pb://vendordomain/dashboard/index.html"},
  {id:"pusat_domain",name:"PUSAT DOMAIN",icon:"◈",meta:"Pengelolaan domain",type:'Fitur',modal:'fitur',route:"pb://pusat_domain/"},
+ {id:"chatgpt",name:"CHATGPT",icon:"✦",meta:"Asisten kecerdasan buatan OpenAI",type:'Fitur',modal:'fitur',route:"pb://chatgpt/"},
 ];
 const sectionCopy={apps:['FITUR PLANETBINTANG','Pusat fitur PlanetBintang'],desktop:['DESKTOP','Ruang kerja aktif'],integrations:['INTEGRASI','Koneksi sistem'],security:['KEAMANAN','Pusat perlindungan'],terminal:['TERMINAL','Command center'],files:['FILE MANAGER','planetbintang/.L']};
 let folderFiles=[['◫','Dokumen','12 item','Folder'],['▧','Desktop','8 item','Folder'],['◌','Unduhan','24 item','Folder'],['▱','Proyek','6 item','Folder'],['◉','Repositori','18 item','Folder'],['⚙','Pengaturan','9 item','Folder'],['✦','AI Workspace.md','18 KB','Markdown'],['◈','Laporan bisnis.pdf','2.4 MB','PDF'],['‹›','config.system.json','8 KB','JSON'],['◉','github.connectors.json','14 KB','Connector'],['▤','pages.pipeline.yml','6 KB','Pipeline']];
@@ -34,7 +35,8 @@ const pbApplicationAliases={
  aircloud:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/backup-center/index.html'},
  ptlelektronik:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/api-client/index.html'},
  vendordomain:{owner:'planetbintang',repo:'planetbintang.github.io',path:'vendordomain/dashboard/index.html'},
- pusat_domain:{owner:'planetbintang',repo:'planetbintang.io',path:'pusat_domain/index.html'}
+ pusat_domain:{owner:'planetbintang',repo:'planetbintang.io',path:'pusat_domain/index.html'},
+ chatgpt:{owner:'planetbintang',repo:'planetbintang.io',path:'integrasi_chatgpt/index.html'}
 };
 function parsePbAddress(uri){
  const value=String(uri||'').trim().replace(/^pb:\/\//i,'').replace(/^\/+|\/+$/g,'');
