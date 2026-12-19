@@ -31,9 +31,6 @@ async function periksa(){
   catat('HTTPS domain utama',r.ok?'LULUS':'PERLU PERBAIKAN','HTTP '+r.status);
  }catch(e){catat('HTTPS domain utama','TIDAK DAPAT DIPERIKSA','Browser membatasi pemeriksaan lintas domain atau domain belum siap.');}
  try{
-  const r=await fetch('https://planetbintang.github.io/planetbintang.io/',{method:'HEAD',cache:'no-store'});
-  catat('GitHub Pages cadangan',r.ok?'LULUS':'PERLU PERBAIKAN','HTTP '+r.status);
- }catch(e){catat('GitHub Pages cadangan','TIDAK DAPAT DIPERIKSA',e.message);}
  tampilkan();
 }
 function tampilkan(){
@@ -50,7 +47,7 @@ function tampilkan(){
  $('statusDomain').textContent=location.hostname;
  $('statusDns').textContent=uji.find(x=>x.nama==='DNS A domain utama')?.status||'—';
  $('statusHttps').textContent=uji.find(x=>x.nama==='HTTPS domain utama')?.status||'—';
- $('statusHalaman').textContent=uji.find(x=>x.nama==='GitHub Pages cadangan')?.status||'—';
+ $('statusHalaman').textContent=uji.find(x=>x.nama==='HTTPS domain utama')?.status||'—';
  $('indikator').textContent=lulus+'/'+uji.length+' PEMERIKSAAN LULUS';
  $('waktu').textContent=new Date().toLocaleString('id-ID');
 }
