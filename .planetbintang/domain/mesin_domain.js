@@ -62,6 +62,7 @@ function pasangPanel(){
   catch(e){hasil.textContent=e.message;}
  });
  baris.append(masukan,tombol);
+ const k=konfigurasi();
  const s=status();
  rincian.textContent=JSON.stringify({
   domain:k.domain,
