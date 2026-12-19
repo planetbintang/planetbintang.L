@@ -21,31 +21,47 @@ function loadStaticProfile(){applyStaticProfile(staticProfile);fetch('.L-device-
 loadStaticProfile();
 function renderApps(list=apps){grid.innerHTML=list.map(a=>`<button class="app-card" data-app="${a.id}"><span class="app-icon">${a.icon}</span><span class="app-name">${a.name}</span><span class="app-meta">${a.meta}</span></button>`).join('');document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{const item=list.find(a=>a.id===b.dataset.app);if(item)openFeature(item);});}
 let activeFeature=null;
+const pbApplicationAliases={
+ planet:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/control-panel/index.html'},
+ galeri:{owner:'planetbintang',repo:'planetbintang.github.io',path:'galeri/admin.html'},
+ perpustakaan:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/markdown/index.html'},
+ osmedia:{owner:'planetbintang',repo:'planetbintang.github.io',path:'osmedia/index.html'},
+ rile:{owner:'planetbintang',repo:'planetbintang.github.io',path:'rile/index.html'},
+ irc:{owner:'planetbintang',repo:'planetbintang.github.io',path:'irc/index.html'},
+ ai:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/ai-builder/index.html'},
+ aireber:{owner:'planetbintang',repo:'planetbintang.github.io',path:'aireber/index.html'},
+ aircloud:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/backup-center/index.html'},
+ ptlelektronik:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/api-client/index.html'},
+ vendordomain:{owner:'planetbintang',repo:'planetbintang.github.io',path:'vendordomain/index.html'},
+ pusat_domain:{owner:'planetbintang',repo:'planetbintang.io',path:'pusat_domain/index.html'}
+};
 function parsePbAddress(uri){
  const value=String(uri||'').trim().replace(/^pb:\/\//i,'').replace(/^\/+|\/+$/g,'');
  if(!value)return null;
  const parts=value.split('/').filter(Boolean).map(part=>{try{return decodeURIComponent(part)}catch(_){return part}});
- let owner='planetbintang',repo='',path='index.html';
+ let parsed;
  if(parts[0]==='planetbintang'||parts[0]==='github'){
-   owner=parts[0];repo=parts[1]||'';path=parts.slice(2).join('/')||'index.html';
+   parsed={owner:parts[0],repo:parts[1]||'',path:parts.slice(2).join('/')||'index.html'};
  }else{
-   const aliases={planet:'planetbintang',galeri:'galeri',perpustakaan:'perpustakaan',osmedia:'osmedia',rile:'rile',irc:'irc',ai:'ai',aireber:'aireber',aircloud:'aircloud',ptlelektronik:'ptlelektronik',vendordomain:'vendordomain',pusat_domain:'pusat_domain'};
-   repo=aliases[parts[0]]||parts[0];path=parts.slice(1).join('/')||'index.html';
+   const alias=pbApplicationAliases[parts[0]];
+   if(alias)parsed={...alias,path:parts.length>1?parts.slice(1).join('/'):alias.path};
+   else parsed={owner:'planetbintang',repo:parts[0],path:parts.slice(1).join('/')||'index.html'};
  }
- const segmen=path.split('/');
- if(!/^[a-zA-Z0-9_.-]+$/.test(owner)||!/^[a-zA-Z0-9_.-]+$/.test(repo)||!repo||repo==='.'||repo==='..'||segmen.some(x=>!x||x==='.'||x==='..'||x.includes('\\')||x.includes('\0')))return null;
- return {owner,repo,path};
+ const segmen=parsed.path.split('/');
+ if(!/^[a-zA-Z0-9_.-]+$/.test(parsed.owner)||!/^[a-zA-Z0-9_.-]+$/.test(parsed.repo)||!parsed.repo||parsed.repo==='.'||parsed.repo==='..'||segmen.some(x=>!x||x==='.'||x==='..'||x.includes('\\')||x.includes('\0')))return null;
+ return parsed;
 }
-function resolvePbRoute(uri){
- const parsed=parsePbAddress(uri);if(!parsed)return null;
- return 'https://'+parsed.owner+'.github.io/'+encodeURIComponent(parsed.repo)+'/'+parsed.path.split('/').map(encodeURIComponent).join('/');
+function pbPageUrl(parsed){
+ const jalur=parsed.path.split('/').map(encodeURIComponent).join('/');
+ return parsed.repo==='planetbintang.github.io'?'https://'+parsed.owner+'.github.io/'+jalur:'https://'+parsed.owner+'.github.io/'+encodeURIComponent(parsed.repo)+'/'+jalur;
 }
+function resolvePbRoute(uri){const parsed=parsePbAddress(uri);return parsed?pbPageUrl(parsed):null;}
 const pbRuntimeCache=new Map();
 let pbRuntimeGeneration=0;
 function pbRuntimeSource(address){
  const parsed=parsePbAddress(address);
  if(!parsed)throw new Error('Alamat PB:// tidak sah. Gunakan pb://planetbintang/nama_repositori/berkas.');
- const page='https://'+parsed.owner+'.github.io/'+encodeURIComponent(parsed.repo)+'/'+parsed.path.split('/').map(encodeURIComponent).join('/');
+ const page=pbPageUrl(parsed);
  return {parsed,page};
 }
 async function pbFetchDocument(address){
