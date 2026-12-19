@@ -36,6 +36,7 @@ const pbApplicationAliases={
  ptlelektronik:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/api-client/index.html'},
  vendordomain:{owner:'planetbintang',repo:'planetbintang.github.io',path:'vendordomain/dashboard/index.html'},
  pusat_domain:{owner:'planetbintang',repo:'planetbintang.io',path:'pusat_domain/index.html'},
+ marketplace:{owner:'planetbintang',repo:'planetbintang.io',path:'integrasi_marketplace/pusat_integrasi.html'},
  chatgpt:{owner:'planetbintang',repo:'planetbintang.io',path:'integrasi_chatgpt/index.html'}
 };
 function parsePbAddress(uri){
