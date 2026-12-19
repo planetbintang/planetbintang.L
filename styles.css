@@ -46,3 +46,15 @@ html[data-l-profile="planetbintang.L-unified"]{background:#dff7ff}
 .nama_brand_kepala span{font:700 9px Inter,sans-serif;letter-spacing:.2em;color:#a9eaff}
 .brand-mark{font-size:17px;letter-spacing:-1px}
 @media(max-width:420px){.nama_brand_kepala strong{font-size:11px}.nama_brand_kepala span{font-size:8px}.identitas_kepala{gap:8px}}
+
+
+/* Akses dokumen legal merek dan grup usaha */
+.akses_dokumen_legal{margin-top:12px}
+.akses_dokumen_legal>a{display:flex;align-items:center;gap:13px;padding:13px 16px;border:1px solid #a9d3ed;border-radius:11px;background:linear-gradient(110deg,#f7fcff,#e4f4ff);color:#104e80;text-decoration:none;box-shadow:0 5px 16px rgba(15,91,145,.08)}
+.akses_dokumen_legal>a>span:first-child{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:8px;background:#d3edff;color:#075da2;font-size:20px}
+.akses_dokumen_legal>a>span:nth-child(2){display:grid;gap:3px;min-width:0}
+.akses_dokumen_legal strong{font-size:11px;letter-spacing:.045em}
+.akses_dokumen_legal small{font-size:10px;color:#527795;line-height:1.45}
+.akses_dokumen_legal b{margin-left:auto;white-space:nowrap;color:#0867ae;font-size:10px}
+.akses_dokumen_legal>a:hover{border-color:#4a9bd0;transform:translateY(-1px)}
+@media(max-width:600px){.akses_dokumen_legal>a{align-items:flex-start;flex-wrap:wrap}.akses_dokumen_legal b{margin-left:49px}}
