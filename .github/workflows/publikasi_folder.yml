@@ -74,7 +74,6 @@ jobs:
           if [[ ! -f "$tujuan_dir/index.html" ]]; then
             echo "Peringatan: index.html tidak ditemukan pada lokasi tujuan."
           fi
-          touch _site/.nojekyll
 
       - name: Konfigurasi GitHub Pages
         uses: actions/configure-pages@v5
