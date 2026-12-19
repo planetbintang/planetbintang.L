@@ -36,6 +36,12 @@ jobs:
     steps:
       - name: Ambil kode repositori
         uses: actions/checkout@v4
+      - name: Validasi sintaks dan runtime PB
+        run: |
+          set -euo pipefail
+          node --check app.js
+          node --check integrasi_marketplace/penghubung.js
+          node perangkat/pemeriksaan_runtime_pb.mjs
       - name: Siapkan GitHub Pages
         uses: actions/configure-pages@v5
         with:
