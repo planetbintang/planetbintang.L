@@ -89,7 +89,7 @@ function mountPbApplication(){
    csp.content="default-src https: data: blob:; script-src https: 'unsafe-inline' 'unsafe-eval' blob:; style-src https: 'unsafe-inline'; img-src https: data: blob:; font-src https: data:; connect-src https:; media-src https: data: blob:; frame-src https:; object-src 'none'; base-uri https:; form-action https:;";
    parsed.head.prepend(csp);
    const bridge=parsed.createElement('script');
-   bridge.textContent="(()=>{'use strict';const kirim=(jenis,data={})=>window.parent.postMessage({kanal:'PB://',jenis,...data},'*');window.saveActivity=(app,output)=>kirim('aktivitas',{app:String(app||'Aplikasi').slice(0,100),output:String(output||'').slice(0,20000)});window.PB={navigate:alamat=>kirim('navigasi',{alamat:String(alamat||'')}),close:()=>kirim('tutup')};})();";
+   bridge.textContent="(()=>{'use strict';const kirim=(jenis,data={})=>window.parent.postMessage({kanal:'PB://',jenis,...data},'*');window.saveActivity=(app,output)=>kirim('aktivitas',{app:String(app||'Aplikasi').slice(0,100),output:String(output||'').slice(0,20000)});window.PB={navigate:alamat=>kirim('navigasi',{alamat:String(alamat||'')}),close:()=>kirim('tutup')};document.addEventListener('click',event=>{const tautan=event.target.closest('a[href]');if(tautan&&/^pb:\/\//i.test(tautan.getAttribute('href')||'')){event.preventDefault();kirim('navigasi',{alamat:tautan.getAttribute('href')});}},true);})();";
    parsed.head.insertBefore(bridge,parsed.head.children[1]||null);
    const frame=document.createElement('iframe');frame.className='pb-native-frame';
    frame.title='Kontainer aplikasi '+item.name;
