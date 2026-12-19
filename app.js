@@ -81,8 +81,58 @@ const templates={
 };
 templates['browser-app']=templates.browser;
 
-function openModal(type,name){if(templates[type])templates[type](name);else templates[type==='security'?'security':'settings']();const desktopTypes=['account','github','github-pages','repo-detail','files','browser','browser-app','ai-builder','control-panel','manus','tool','settings','security'];const isDesktop=desktopTypes.includes(type);modalCard.classList.toggle('desktop-modal',isDesktop);if(isDesktop){if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});const bar='<div class="desktop-urlbar"><span>⌁</span><input id="internalUrl" value="putihbiru://'+(type==='account'?'account':type==='github-pages'?'github-pages':type)+'" placeholder="Ketik rute internal .L…"><button id="internalGo">Buka</button></div>';modalContent.insertAdjacentHTML('afterbegin',bar)}bindModal();const go=$('#internalGo');if(go)go.onclick=()=>{const input=$('#internalUrl');if(input&&openInternalAddress(input.value.replace('putihbiru://',''))){return}if(input)input.value='putihbiru://'+type+' · rute internal siap'};const input=$('#internalUrl');if(input)input.onkeydown=e=>{if(e.key==='Enter')go&&go.click()};}
-function closeModal(){modalLayer.hidden=true;modalCard.classList.remove('desktop-modal');document.body.style.overflow='';if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
+let appHistory=[];let appCurrent=null;let appWorkspaceMarkup='';
+const appMenus={
+ browser:[['beranda','Beranda'],['riwayat','Riwayat'],['unduhan','Unduhan'],['pengaturan','Pengaturan aplikasi']],
+ 'browser-app':[ ['beranda','Beranda'],['riwayat','Riwayat'],['unduhan','Unduhan'],['pengaturan','Pengaturan aplikasi']],
+ media:[['pemutar','Pemutar'],['daftar','Daftar putar'],['perangkat','Perangkat'],['pengaturan','Pengaturan aplikasi']],
+ office:[['dokumen','Dokumen'],['lembar','Lembar kerja'],['presentasi','Presentasi'],['pengaturan','Pengaturan aplikasi']],
+ design:[['kanvas','Kanvas'],['aset','Aset'],['ekspor','Ekspor'],['pengaturan','Pengaturan aplikasi']],
+ code:[['editor','Editor'],['terminal','Terminal'],['proyek','Proyek'],['pengaturan','Pengaturan aplikasi']],
+ files:[['berkas','Berkas'],['aktivitas','Aktivitas'],['penyimpanan','Penyimpanan'],['pengaturan','Pengaturan aplikasi']],
+ github:[['repositori','Repositori'],['aktivitas','Aktivitas'],['cabang','Cabang'],['pengaturan','Pengaturan aplikasi']],
+ 'github-pages':[['ringkasan','Ringkasan'],['penerbitan','Penerbitan'],['riwayat','Riwayat'],['pengaturan','Pengaturan aplikasi']],
+ 'ai-builder':[['ruang','Ruang kerja'],['hasil','Hasil kerja'],['aktivitas','Aktivitas'],['pengaturan','Pengaturan aplikasi']],
+ default:[['ruang','Ruang kerja'],['aktivitas','Aktivitas'],['alat','Alat aplikasi'],['pengaturan','Pengaturan aplikasi']]
+};
+function renderAppPanel(view){
+ const canvas=$('#appCanvasContent');if(!canvas||!appCurrent)return;
+ if(view==='ruang'||view==='beranda'||view==='pemutar'||view==='dokumen'||view==='kanvas'||view==='editor'||view==='berkas'||view==='repositori'||view==='ringkasan')canvas.innerHTML=appWorkspaceMarkup;
+ else if(view==='aktivitas'||view==='riwayat'||view==='hasil'){
+   const rows=activityStore.slice(0,30).map(x=>'<div class="activity-item"><strong>'+x.app+'</strong><span>'+x.time+'</span><span>'+String(x.output).replace(/[<>]/g,'')+'</span></div>').join('');
+   canvas.innerHTML='<section class="app-panel"><h2>Aktivitas aplikasi</h2><p>Riwayat aktivitas yang tersimpan pada ruang kerja ini.</p><div class="activity-list">'+(rows||'<p class="empty-state">Belum ada aktivitas tersimpan.</p>')+'</div></section>';
+ }else if(view==='pengaturan'){
+   canvas.innerHTML='<section class="app-panel"><h2>Pengaturan '+appCurrent.name+'</h2><p>Preferensi ini berlaku untuk aplikasi yang sedang dibuka, bukan menu pusat.</p><div class="app-settings-list"><label class="app-setting"><span><b>Mode layar penuh</b><small>Gunakan seluruh area kerja.</small></span><input type="checkbox" checked data-app-pref="fullscreen"></label><label class="app-setting"><span><b>Simpan aktivitas</b><small>Catat hasil kerja pada penyimpanan lokal.</small></span><input type="checkbox" checked data-app-pref="activity"></label><label class="app-setting"><span><b>Panel alat ringkas</b><small>Atur tampilan agar sesuai ukuran layar.</small></span><input type="checkbox" checked data-app-pref="compact"></label></div><p class="app-setting-note">Pengaturan terpisah untuk '+appCurrent.name+'.</p></section>';
+ }else{
+   const title=({unduhan:'Unduhan',daftar:'Daftar putar',perangkat:'Perangkat',lembar:'Lembar kerja',presentasi:'Presentasi',aset:'Aset desain',ekspor:'Ekspor hasil',terminal:'Terminal aplikasi',proyek:'Berkas proyek',penyimpanan:'Penyimpanan aplikasi',cabang:'Cabang Git',penerbitan:'Penerbitan Pages',alat:'Alat aplikasi'}[view]||'Panel aplikasi');
+   canvas.innerHTML='<section class="app-panel"><h2>'+title+'</h2><p>Panel '+title.toLowerCase()+' untuk '+appCurrent.name+'.</p><div class="app-panel-card"><strong>'+appCurrent.name+'</strong><span>Ruang kerja aktif · '+view+'</span><button class="outline-btn" data-app-view="ruang">Kembali ke ruang kerja</button></div></section>';
+ }
+ document.querySelectorAll('[data-app-view]').forEach(b=>b.classList.toggle('active',b.dataset.appView===view));
+}
+function goBackApp(){
+ if(!appCurrent){closeModal();return}
+ const canvas=$('#appCanvasContent');
+ if(canvas&&canvas.innerHTML!==appWorkspaceMarkup){renderAppPanel('ruang');return}
+ const previous=appHistory.pop();
+ if(previous){openModal(previous.type,previous.name,true);return}
+ closeModal();
+}
+function openModal(type,name,restoring=false){
+ if(appCurrent&&!restoring)appHistory.push({type:appCurrent.type,name:appCurrent.name});
+ if(templates[type])templates[type](name);else templates[type==='security'?'security':'settings']();
+ const title=name||modalTitle.textContent||type;
+ appCurrent={type,name:title};
+ appWorkspaceMarkup=modalContent.innerHTML;
+ const menu=appMenus[type]||appMenus.default;
+ const nav=menu.map(([id,label],i)=>'<button class="app-menu-item '+(i===0?'active':'')+'" data-app-view="'+id+'">'+label+'</button>').join('');
+ modalContent.innerHTML='<div class="app-topline"><div class="app-topline-title"><span class="app-topline-mark">PB</span><span><strong>'+title+'</strong><small>planetbintang.L · ruang aplikasi</small></span></div><button class="app-back-button" id="appBackButton" type="button"><span aria-hidden="true">←</span> KEMBALI</button></div><nav class="app-local-menu" aria-label="Menu aplikasi">'+nav+'</nav><div class="app-canvas"><div class="app-canvas-inner" id="appCanvasContent">'+appWorkspaceMarkup+'</div></div>';
+ modalLayer.hidden=false;document.body.style.overflow='hidden';modalCard.classList.add('desktop-modal');
+ if(document.documentElement.requestFullscreen&&!document.fullscreenElement&&window.matchMedia('(min-width: 701px)').matches)document.documentElement.requestFullscreen().catch(()=>{});
+ $('#appBackButton').onclick=goBackApp;
+ document.querySelectorAll('[data-app-view]').forEach(b=>b.onclick=()=>renderAppPanel(b.dataset.appView));
+ bindModal();
+}
+function closeModal(){modalLayer.hidden=true;modalCard.classList.remove('desktop-modal');document.body.style.overflow='';appHistory=[];appCurrent=null;appWorkspaceMarkup='';if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
 function localRepoCatalog(){return [{full_name:'planetbintang/planetbintang.L',description:'Desktop shell putihbiru, akun, AI, File Manager, dan internal Pages',branch:'io',kind:'Workspace'},{full_name:'planetbintang/.L',description:'Container akun desktop internal',branch:'main',kind:'Core'},{full_name:'github/github',description:'Organisasi GitHub tersimpan sebagai indeks akun internal',branch:'main',kind:'Index'},{full_name:'planetbintang/desktop-apps',description:'Katalog aplikasi planetbintang.L',branch:'main',kind:'Catalog'},{full_name:'planetbintang/ai-workspace',description:'Mesin AI dan riwayat workspace lokal',branch:'main',kind:'AI'}]}
 function renderRepoCatalog(catalog,source='internal'){const root=$('#repoList');if(!root)return;root.innerHTML=catalog.map(r=>`<button class="repo-item" data-repo="${r.full_name}"><span class="repo-icon">◉</span><span><strong>${r.full_name}</strong><small>${r.description||'Repository publik'} · ${r.kind||source} · branch ${r.branch||'main'}</small></span><b>→</b></button>`).join('')+`<p class="loading-copy">${source==='live'?'Indeks publik tersinkron ke dalam container.':'Indeks lokal siap digunakan.'}</p>`}
 function loadGitHubRepos(){const root=$('#repoList');if(!root)return;renderRepoCatalog(localRepoCatalog());Promise.all(['planetbintang','github'].map(owner=>fetch(`https://api.github.com/users/${owner}/repos?per_page=100&sort=updated`).then(r=>r.ok?r.json():[]).then(repos=>repos.map(r=>({full_name:r.full_name,description:r.description,branch:r.default_branch,kind:owner==='planetbintang'?'planetbintang':'github'}))).catch(()=>[]))).then(groups=>{const live=[...groups[0],...groups[1]];const merged=[...localRepoCatalog(),...live.filter(x=>!localRepoCatalog().some(y=>y.full_name===x.full_name))];renderRepoCatalog(merged,'live')})} 
