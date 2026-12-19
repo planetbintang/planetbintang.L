@@ -23,7 +23,7 @@ function loadStaticProfile(){applyStaticProfile(staticProfile);fetch('.L-device-
 loadStaticProfile();
 function renderApps(list=apps){grid.innerHTML=list.map(a=>`<button class="app-card" data-app="${a.id}"><span class="app-icon">${a.icon}</span><span class="app-name">${a.name}</span><span class="app-meta">${a.meta}</span></button>`).join('');document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{const item=list.find(a=>a.id===b.dataset.app);if(item)openFeature(item);});}
 let activeFeature=null;
-function resolvePbRoute(uri){const value=String(uri||'').trim();if(!/^pb:\/\//i.test(value))return null;const route=value.replace(/^pb:\/\//i,'').replace(/^\/+/, '');const known=apps.find(item=>item.route.replace(/^pb:\/\//,'').replace(/\/$/,'')===route.replace(/\/$/,''));return known?known.route:null;}
+function resolvePbRoute(uri){const value=String(uri||'').trim();if(!/^pb:\/\//i.test(value))return null;const route=value.replace(/^pb:\/\//i,'').replace(/^\/+/, '').replace(/\/$/,'');const known=apps.find(item=>item.route.replace(/^pb:\/\//,'').replace(/\/$/,'')===route);if(!known)return null;if(known.id==='pusat_domain'||known.id==='pemeriksaan_repositori')return './'+known.route.replace(/^pb:\/\//,'');if(known.id==='planet')return 'https://planetbintang.github.io/.L/';return 'https://planetbintang.github.io/.L/'+known.route.replace(/^pb:\/\//,'');}
 function openFeature(item){activeFeature=item;openModal('fitur',item.name);}
 function tpl(title,kicker,html){modalTitle.textContent=title;modalKicker.textContent=kicker;modalContent.innerHTML=html;modalLayer.hidden=false;document.body.style.overflow='hidden';}
 const templates={
