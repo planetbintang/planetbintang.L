@@ -3,22 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#087ecb">
-<title>ChatGPT · PlanetBintang</title>
+<meta name="theme-color" content="#212121">
+<title>ChatGPT</title>
 <link rel="stylesheet" href="./tampilan.css">
 </head>
 <body>
-<main class="halaman">
-<header class="kepala"><div class="identitas"><span class="lambang">✦</span><div><strong>ChatGPT</strong><small>INTEGRASI PLANETBINTANG</small></div></div><span class="status" id="statusKoneksi">BELUM TERHUBUNG</span></header>
-<section class="ruang">
-<div class="sambutan"><span class="label">ASISTEN KECERDASAN BUATAN</span><h1>Apa yang ingin Anda kerjakan?</h1><p>Hubungkan layanan backend PlanetBintang untuk memulai percakapan dengan model OpenAI.</p></div>
-<div class="percakapan" id="percakapan" aria-live="polite"><div class="pesan asisten"><b>ChatGPT</b><p>Backend belum dikonfigurasi. Masukkan alamat layanan dan token akses yang diberikan administrator, lalu mulai percakapan.</p></div></div>
-<form class="pengirim" id="formPesan"><textarea id="pesan" rows="2" maxlength="5000" placeholder="Kirim pesan kepada ChatGPT..." required></textarea><button type="submit" id="kirim">Kirim ↑</button></form>
-<div class="catatan">Jawaban AI dapat keliru. Periksa informasi penting sebelum digunakan.</div>
-</section>
-<details class="pengaturan" open><summary>Pengaturan koneksi ChatGPT</summary><div class="bidang"><label for="alamatLayanan">Alamat layanan backend HTTPS</label><input id="alamatLayanan" type="url" placeholder="https://alamat-pekerja-anda.workers.dev/chatgpt" autocomplete="url"><small>Gunakan alamat Cloudflare Worker yang telah diterapkan administrator.</small></div><div class="bidang"><label for="tokenAkses">Token akses layanan</label><input id="tokenAkses" type="password" placeholder="Token akses backend" autocomplete="off"><small>Token hanya digunakan selama sesi ini dan tidak disimpan ke penyimpanan lokal.</small></div><div class="tindakan"><button type="button" class="sekunder" id="ujiKoneksi">Uji koneksi</button><button type="button" class="sekunder" id="hapusRiwayat">Hapus riwayat</button></div></details>
-<footer>planetbintang.io · √ OS Indonesia · PB://</footer>
+<div class="aplikasi">
+<aside class="bilah-samping" id="bilahSamping">
+ <div class="samping-atas"><div class="merek"><span class="logo">✳</span><strong>ChatGPT</strong></div><button class="ikon" id="tutupSamping" aria-label="Tutup menu">×</button></div>
+ <button class="aksi-baru" id="percakapanBaru"><span>＋</span>Percakapan baru</button>
+ <button class="aksi-cari" id="cariPercakapan"><span>⌕</span>Cari percakapan</button>
+ <div class="judul-riwayat">TERBARU</div>
+ <nav class="daftar-percakapan" id="daftarPercakapan" aria-label="Riwayat percakapan"></nav>
+ <div class="samping-bawah">
+  <button class="akun" id="bukaPengaturan"><span class="avatar">PB</span><span><b>PlanetBintang</b><small>Pengaturan dan koneksi</small></span><span class="titik">···</span></button>
+ </div>
+</aside>
+<main class="utama">
+ <header class="kepala">
+  <div class="kepala-kiri"><button class="ikon tampil-samping" id="bukaSamping" aria-label="Buka menu">☰</button><button class="pilih-model" id="pilihModel">ChatGPT <span>⌄</span></button></div>
+  <div class="kepala-kanan"><span class="status" id="statusKoneksi">BELUM TERHUBUNG</span><button class="ikon" id="bukaPengaturanAtas" aria-label="Pengaturan">⚙</button></div>
+ </header>
+ <section class="ruang-chat">
+  <div class="sambutan" id="sambutan"><div class="simbol-besar">✳</div><h1>Apa yang bisa saya bantu?</h1><p>Mulai percakapan dengan ChatGPT.</p><div class="saran">
+   <button data-saran="Jelaskan konsep yang ingin saya pelajari dengan contoh sederhana."><b>◫</b><span>Pelajari sesuatu</span></button>
+   <button data-saran="Bantu saya menulis dan menyempurnakan sebuah dokumen."><b>✎</b><span>Tulis atau edit</span></button>
+   <button data-saran="Bantu saya menganalisis dan memperbaiki kode program."><b>⌘</b><span>Buat dan perbaiki kode</span></button>
+   <button data-saran="Buat rencana langkah demi langkah untuk pekerjaan saya."><b>▦</b><span>Rencanakan pekerjaan</span></button>
+  </div></div>
+  <div class="pesan-pesan" id="pesanPesan" aria-live="polite"></div>
+ </section>
+ <footer class="area-kirim">
+  <form id="formPesan" class="kotak-kirim">
+   <textarea id="pesan" rows="1" maxlength="20000" placeholder="Tanyakan apa saja" aria-label="Pesan kepada ChatGPT"></textarea>
+   <div class="alat-kirim"><div class="alat-kiri"><button type="button" class="alat" id="lampiran" title="Lampiran" disabled>＋</button><span class="keterangan-lampiran">Kirim pesan ke ChatGPT</span></div><div class="alat-kanan"><select id="model" aria-label="Model"><option value="otomatis">Otomatis</option><option value="gpt-6.2-sol">GPT-6.2</option><option value="gpt-6.3-astra">GPT-6.3</option></select><button type="submit" id="kirim" class="tombol-kirim" aria-label="Kirim pesan">↑</button><button type="button" id="hentikan" class="tombol-henti" hidden aria-label="Hentikan jawaban">■</button></div></div>
+  </form>
+  <p class="catatan">ChatGPT dapat membuat kesalahan. Periksa informasi penting.</p>
+ </footer>
 </main>
+</div>
+<div class="lapisan" id="lapisanPengaturan" hidden>
+ <section class="panel-pengaturan" role="dialog" aria-modal="true" aria-labelledby="judulPengaturan">
+  <header><div><small>PUSAT KENDALI</small><h2 id="judulPengaturan">Pengaturan ChatGPT</h2></div><button class="ikon" id="tutupPengaturan" aria-label="Tutup">×</button></header>
+  <div class="isi-pengaturan">
+   <section class="kelompok"><h3>Koneksi layanan OpenAI</h3><label for="alamatLayanan">Alamat layanan backend HTTPS</label><input id="alamatLayanan" type="url" placeholder="https://layanan-anda.workers.dev"><label for="tokenAkses">Token akses PlanetBintang</label><input id="tokenAkses" type="password" autocomplete="off" placeholder="Token akses layanan"><p>Kunci API OpenAI disimpan sebagai rahasia di server. Jangan masukkan kunci API OpenAI di halaman ini.</p><button id="ujiKoneksi" class="tombol-utama" type="button">Uji koneksi</button></section>
+   <section class="kelompok"><h3>Repositori PlanetBintang</h3><p>Hubungkan daftar repositori melalui token GitHub yang disimpan di backend. Akses awal hanya-baca; perubahan kode memerlukan persetujuan terpisah.</p><button id="muatRepositori" class="tombol-sekunder" type="button">Muat daftar repositori</button><div id="daftarRepositori" class="daftar-repositori">Belum dimuat.</div></section>
+   <section class="kelompok"><h3>Privasi dan riwayat</h3><p>Riwayat percakapan disimpan dalam penyimpanan aplikasi PB:// yang terpisah. Token sesi tidak disimpan.</p><button id="hapusSemua" class="tombol-sekunder" type="button">Hapus semua percakapan</button></section>
+  </div>
+ </section>
+</div>
 <script src="./penghubung.js"></script>
 </body>
 </html>
