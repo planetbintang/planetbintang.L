@@ -25,7 +25,8 @@ function uraikan(input){
  let host='',path='',search='',hash='';
  if(/^https?:\/\//i.test(asal)){const u=new URL(asal);if(u.protocol!=='https:'||u.username||u.password||u.port)throw Error('URL wajib HTTPS tanpa kredensial atau port khusus.');host=u.hostname.toLowerCase();path=u.pathname;search=u.search;hash=u.hash;}
  else {let s=asal.replace(/^web\+pb:\/\//i,'pb://').replace(/^pb:\/\//i,'').replace(/^pb:/i,'');const m=s.match(/^([^/?#]+)(?:\/([^?#]*))?(?:\?([^#]*))?(?:#(.*))?$/);if(!m)throw Error('Format alamat PB tidak dikenal.');host=m[1].toLowerCase();path=m[2]||'';search=m[3]?'?'+m[3]:'';hash=m[4]?'#'+m[4]:'';}
- if(host==='planetbintang'&&path.toLowerCase().replace(/\\/$/,'')==='planetbintang.io')return Object.freeze({sah:true,asal,jenis:'repositori',skema:'pb',jalur:'',tujuan:'https://github.com/planetbintang/planetbintang.io',alamat:'https://github.com/planetbintang/planetbintang.io'});\n if(host==='planetbintang')host='planetbintang.github.io';
+ if(host==='planetbintang'&&path.toLowerCase().replace(/\\/$/,'')==='planetbintang.io')return Object.freeze({sah:true,asal,jenis:'repositori',skema:'pb',jalur:'',tujuan:'https://github.com/planetbintang/planetbintang.io',alamat:'https://github.com/planetbintang/planetbintang.io'});
+ if(host==='planetbintang')host='planetbintang.github.io';
  if(host==='com.planetbintang')host='planetbintang.io';
  const dasar=ALIAS.get(host);if(!dasar)throw Error('Identitas tidak terdaftar: '+host);
  const bagian=segmen(path),aman=bagian.map(encodeURIComponent).join('/');
