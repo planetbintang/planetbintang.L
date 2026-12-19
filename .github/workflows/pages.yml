@@ -1,8 +1,25 @@
-name: Deploy planetbintang/.L to GitHub Pages
+name: Publikasi PlanetBintang ke GitHub Pages
 on:
   push:
     branches: [io]
   workflow_dispatch:
+    inputs:
+      folder_publikasi:
+        description: Folder sumber yang akan diterbitkan
+        required: true
+        type: choice
+        default: .
+        options:
+          - .
+          - docs
+          - √
+          - sistem_titik
+          - custom
+      jalur_folder_kustom:
+        description: Jalur folder lain di repositori, dipakai jika memilih custom
+        required: false
+        type: string
+        default: ""
 permissions:
   contents: read
   pages: write
@@ -17,18 +34,50 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Ambil kode repositori
         uses: actions/checkout@v4
-      - name: Setup Pages
+      - name: Siapkan GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
       - name: Periksa persyaratan domain
         run: node perangkat/pemeriksaan_domain.mjs
-      - name: Upload artifact
+      - name: Tentukan dan siapkan folder publikasi
+        shell: bash
+        env:
+          PILIHAN_FOLDER: ${{ inputs.folder_publikasi || '.' }}
+          JALUR_KUSTOM: ${{ inputs.jalur_folder_kustom || '' }}
+          JENIS_PEMICU: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [[ "$JENIS_PEMICU" != "workflow_dispatch" ]]; then
+            sumber="."
+          elif [[ "$PILIHAN_FOLDER" == "custom" ]]; then
+            sumber="$JALUR_KUSTOM"
+          else
+            sumber="$PILIHAN_FOLDER"
+          fi
+
+          if [[ -z "$sumber" || "$sumber" == /* || "$sumber" == *".."* ]]; then
+            echo "Jalur folder tidak valid."
+            exit 1
+          fi
+          if [[ ! -d "$sumber" ]]; then
+            echo "Folder sumber tidak ditemukan: $sumber"
+            exit 1
+          fi
+
+          mkdir -p hasil_publikasi
+          rsync -a --exclude='.git/' --exclude='hasil_publikasi/' "$sumber"/ hasil_publikasi/
+          if [[ -z "$(find hasil_publikasi -mindepth 1 -print -quit)" ]]; then
+            echo "Folder publikasi kosong."
+            exit 1
+          fi
+          echo "Folder publikasi aktif: $sumber"
+      - name: Unggah hasil publikasi
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
-      - name: Deploy to GitHub Pages
+          path: hasil_publikasi
+      - name: Terbitkan ke GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
