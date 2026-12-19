@@ -1,0 +1,37 @@
+:root{--akar-biru:#087ac7;--akar-biru-gelap:#07528f;--akar-latar:#f4faff;--akar-garis:#d5e8f7;--akar-teks:#163a59}
+#tombolAkar{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:1001;width:58px;height:58px;border:1px solid rgba(255,255,255,.9);border-radius:9px;background:linear-gradient(145deg,#1596e5,#075cae);color:#fff;font:800 34px/1 Inter,system-ui,sans-serif;box-shadow:0 12px 34px rgba(0,65,130,.3),inset 0 1px 0 rgba(255,255,255,.45);cursor:pointer}
+#tombolAkar:hover{filter:brightness(1.08);transform:translateY(-50%) scale(1.04)}
+#lapisanAkar[hidden]{display:none}
+#lapisanAkar{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:22px;background:rgba(5,26,49,.48);backdrop-filter:blur(7px)}
+#jendelaAkar{width:min(1100px,96vw);height:min(780px,92vh);display:flex;flex-direction:column;overflow:hidden;background:#f8fbff;border:1px solid #b8d8ef;border-radius:14px;box-shadow:0 28px 90px rgba(0,31,67,.38);color:var(--akar-teks)}
+#jendelaAkar.akar_penuh{width:100vw;height:100dvh;border-radius:0}
+#jendelaAkar.akar_minim{height:58px;align-self:end}
+.akar_kepala{display:flex;align-items:center;gap:14px;min-height:68px;padding:12px 16px;background:linear-gradient(100deg,#fff,#eaf5ff);border-bottom:1px solid var(--akar-garis)}
+.akar_merek{display:flex;align-items:center;gap:10px;min-width:150px}
+.akar_lambang{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:#087ac7;color:white;font-size:24px;font-weight:800}
+.akar_merek strong{display:block;font-size:13px;letter-spacing:.08em}.akar_merek small{display:block;margin-top:3px;color:#66839d;font-size:10px}
+.akar_cari{display:flex;flex:1;gap:7px;min-width:120px}
+.akar_cari input{width:100%;min-width:0;padding:11px 13px;border:1px solid #c9dfef;border-radius:8px;background:#fff;color:#163a59;outline-color:#168bd3;font:13px Inter,system-ui}
+.akar_tindakan{display:flex;gap:6px;margin-left:auto}
+.akar_tindakan button,.akar_tombol{border:1px solid #c5dceb;border-radius:7px;padding:8px 10px;background:#fff;color:#18517c;font-weight:700;cursor:pointer}
+.akar_tindakan button{width:34px;height:34px;padding:0;font-size:17px}
+.akar_tindakan button:hover,.akar_tombol:hover{background:#e9f5ff}
+.akar_badan{display:grid;grid-template-columns:220px minmax(0,1fr);flex:1;min-height:0}
+.akar_sisi{overflow:auto;padding:14px 10px;background:#edf6fd;border-right:1px solid var(--akar-garis)}
+.akar_label{padding:7px 10px;color:#6b879e;font-size:10px;font-weight:800;letter-spacing:.14em}
+.akar_menu{display:flex;align-items:center;gap:10px;width:100%;padding:11px 10px;margin:3px 0;border:1px solid transparent;border-radius:7px;background:transparent;color:#234b6b;text-align:left;font:600 12px Inter;cursor:pointer}
+.akar_menu[aria-current=true],.akar_menu:hover{border-color:#c9e3f7;background:#fff;color:#086eb4}
+.akar_menu span:first-child{width:20px;text-align:center;font-size:16px}
+.akar_konten{overflow:auto;padding:22px}
+.akar_judul{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.akar_judul h2{margin:0;color:#153e60;font-size:21px}.akar_judul p{margin:6px 0 0;color:#66839b;font-size:12px}
+.akar_kartu{padding:16px;border:1px solid #d5e6f3;border-radius:10px;background:#fff;box-shadow:0 4px 14px rgba(21,77,119,.04)}
+.akar_grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.akar_kartu h3{margin:0 0 9px;font-size:13px;color:#18517c}.akar_kartu p,.akar_kartu li{font-size:12px;line-height:1.65;color:#5c7890}
+.akar_daftar{display:grid;gap:8px}.akar_baris{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid #deebf5;border-radius:8px;background:#fff}
+.akar_baris strong{display:block;font-size:12px;color:#194b70}.akar_baris small{display:block;margin-top:3px;color:#718ba1;font-size:10px;overflow-wrap:anywhere}
+.akar_baris a{margin-left:auto;color:#087ac7;font-size:11px;font-weight:700;text-decoration:none}
+.akar_status{display:inline-block;padding:4px 7px;border-radius:20px;background:#e6f5ff;color:#0873b7;font-size:10px;font-weight:700}
+.akar_kosong{padding:28px;text-align:center;color:#6c879d;font-size:12px}
+.akar_bawah{display:flex;justify-content:space-between;gap:10px;padding:9px 16px;border-top:1px solid var(--akar-garis);background:#fff;color:#6e879b;font-size:10px}
+@media(max-width:680px){#tombolAkar{left:8px;width:48px;height:48px;font-size:29px}#lapisanAkar{padding:0}#jendelaAkar{width:100vw;height:100dvh;border-radius:0}.akar_kepala{gap:8px;padding:9px}.akar_merek{min-width:40px}.akar_merek div:last-child{display:none}.akar_cari input{font-size:11px;padding:10px}.akar_tindakan{gap:3px}.akar_tindakan button{width:30px;height:30px}.akar_badan{grid-template-columns:62px minmax(0,1fr)}.akar_sisi{padding:9px 5px}.akar_label{display:none}.akar_menu{justify-content:center;padding:12px 4px}.akar_menu span:last-child{display:none}.akar_konten{padding:14px 11px}.akar_grid{grid-template-columns:1fr}.akar_judul h2{font-size:18px}}
