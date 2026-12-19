@@ -36,3 +36,57 @@ strong,b{font-weight:700}
   .launcher-tab{font-size:11px}
   .app-name{font-size:11px}
 }
+
+
+/* Identitas standardisasi dan sertifikasi dengan lambang PB */
+.standar_merek{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  gap:clamp(18px,3vw,34px);
+  align-items:center;
+  margin-top:18px;
+  padding:clamp(18px,2.7vw,30px);
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.94);
+  border-radius:5px;
+  color:#fff;
+  background:
+    radial-gradient(ellipse at 78% 12%,rgba(42,190,255,.28),transparent 35%),
+    radial-gradient(ellipse at 12% 100%,rgba(0,27,112,.5),transparent 48%),
+    linear-gradient(125deg,#0758c7 0%,#0644a9 52%,#06368f 100%);
+  box-shadow:0 14px 36px rgba(0,36,115,.28),inset 0 1px 0 rgba(255,255,255,.25);
+}
+.standar_merek:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;
+  background:linear-gradient(128deg,transparent 0 30%,rgba(255,255,255,.2) 30.15%,transparent 30.4%),radial-gradient(circle at 90% 20%,transparent 0 25%,rgba(180,239,255,.3) 25.2%,transparent 25.5%);
+}
+.standar_merek_judul,.standar_merek_daftar{position:relative;z-index:1}
+.standar_merek_label{font-size:10px;letter-spacing:.2em;font-weight:800;color:#b9edff}
+.standar_merek_judul h3{margin:12px 0 5px;color:#fff;font:900 clamp(24px,3.2vw,42px)/1.12 'Space Grotesk',Inter,sans-serif;letter-spacing:.015em;text-shadow:0 3px 12px rgba(0,20,90,.42)}
+.standar_merek_judul p{margin:0;color:#e4f5ff;font-size:clamp(13px,1.5vw,19px);font-weight:800;letter-spacing:.025em}
+.standar_merek_daftar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.standar_merek_item{
+  position:relative;display:flex;align-items:center;gap:11px;min-height:84px;padding:9px 11px 9px 7px;
+  border:2px solid rgba(255,255,255,.96);border-radius:22px;background:linear-gradient(115deg,rgba(3,54,149,.96),rgba(7,83,190,.9));
+  box-shadow:inset 0 1px 10px rgba(255,255,255,.2),0 6px 16px rgba(0,20,85,.22);
+}
+.standar_merek_item:before{content:"";position:absolute;top:0;left:0;width:19px;height:19px;background:linear-gradient(135deg,#35c9ff 0 48%,rgba(255,255,255,.96) 49% 61%,transparent 62%)}
+.standar_merek_lambang{
+  position:relative;z-index:1;display:grid;place-items:center;flex:0 0 68px;width:68px;height:68px;
+  border:4px solid #fff;border-radius:50%;color:#fff;
+  background:radial-gradient(circle at 35% 25%,#168fe9,#0644a8 68%,#032b78);
+  font:900 34px/1 'Space Grotesk',Inter,sans-serif;letter-spacing:-6px;padding-right:4px;
+  text-shadow:4px 3px 0 rgba(0,135,255,.95),0 2px 8px rgba(0,0,0,.3);
+  box-shadow:inset 0 0 12px rgba(255,255,255,.24),0 4px 13px rgba(0,18,80,.35);
+}
+.standar_merek_item strong{position:relative;z-index:1;color:#fff;font-size:clamp(10px,.95vw,13px);line-height:1.45;font-weight:900;text-shadow:0 2px 7px rgba(0,20,80,.45)}
+@media(max-width:760px){
+  .standar_merek{grid-template-columns:1fr;gap:16px;margin-top:14px;padding:17px 13px}
+  .standar_merek_judul h3{font-size:clamp(22px,7vw,30px)}
+  .standar_merek_daftar{gap:8px}
+  .standar_merek_item{min-height:76px;gap:8px;padding:8px 7px;border-radius:18px}
+  .standar_merek_lambang{flex-basis:56px;width:56px;height:56px;font-size:29px;border-width:3px;letter-spacing:-5px}
+  .standar_merek_item strong{font-size:10px}
+}
+@media(max-width:390px){.standar_merek_daftar{grid-template-columns:1fr}.standar_merek_item{min-height:70px}}
