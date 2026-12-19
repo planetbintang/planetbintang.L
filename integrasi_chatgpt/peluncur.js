@@ -1,7 +1,3 @@
 (()=>{'use strict';
-const item={id:'chatgpt',name:'ChatGPT',icon:'✦',meta:'Asisten OpenAI',type:'Fitur',modal:'fitur',route:'pb://planetbintang/planetbintang.io/integrasi_chatgpt/index.html'};
-function pasang(){const grid=document.getElementById('appGrid');if(grid&&!grid.querySelector('[data-app="chatgpt"]')){const tombol=document.createElement('button');tombol.className='app-card';tombol.type='button';tombol.dataset.app='chatgpt';tombol.innerHTML='<span class="app-icon">✦</span><span class="app-name">ChatGPT</span><span class="app-meta">Asisten OpenAI</span>';tombol.addEventListener('click',()=>window.openFeature&&window.openFeature(item));grid.append(tombol);}
-const konten=document.getElementById('modalContent');if(konten){const contoh=konten.querySelector('[data-all-app]');if(contoh&&!konten.querySelector('[data-all-app="chatgpt"]')){const tombol=contoh.cloneNode(true);tombol.dataset.allApp='chatgpt';tombol.innerHTML='<span class="app-icon">✦</span><span class="app-name">ChatGPT</span>';tombol.addEventListener('click',()=>window.openFeature&&window.openFeature(item));contoh.parentElement.append(tombol);}}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pasang);else pasang();
-new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});
+// Peluncur tambahan dinonaktifkan. CHATGPT hanya didaftarkan satu kali melalui daftar aplikasi utama pada app.js.
 })();
