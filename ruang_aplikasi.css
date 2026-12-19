@@ -138,3 +138,10 @@
 /* Tombol kembali berada di tengah bagian bawah ruang aplikasi */
 #modalLayer .modal-card.desktop-modal>.modal-content>.app-back-button{align-self:center;flex:0 0 auto;margin:8px auto max(12px,env(safe-area-inset-bottom));min-width:104px;min-height:36px;padding:0 18px;gap:0;font-size:11px;letter-spacing:.02em}
 #modalLayer .modal-card.desktop-modal>.modal-content>.app-back-button span{display:none}
+
+
+/* Aksi bawah aplikasi: PEBE dan Kembali sejajar */
+#modalLayer .modal-card.desktop-modal>.modal-content>.app-bottom-actions{display:flex;flex:0 0 auto;align-items:center;justify-content:center;gap:8px;margin:8px auto max(12px,env(safe-area-inset-bottom));width:100%;padding:0 12px}
+#modalLayer .modal-card.desktop-modal .app-bottom-actions .app-home-button,#modalLayer .modal-card.desktop-modal .app-bottom-actions .app-back-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:104px;min-height:36px;margin:0;padding:0 18px;border:1px solid #8fc2e5;border-radius:5px;background:linear-gradient(180deg,#fff,#e5f4ff);color:#07558f;font:800 11px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;white-space:nowrap;box-shadow:0 3px 9px rgba(21,95,150,.08)}
+#modalLayer .modal-card.desktop-modal .app-bottom-actions .app-home-button:hover,#modalLayer .modal-card.desktop-modal .app-bottom-actions .app-back-button:hover{background:#d8efff;border-color:#4d9dd2}
+#modalLayer .modal-card.desktop-modal .app-bottom-actions .app-back-button span{display:none}
