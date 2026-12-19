@@ -1,0 +1,4 @@
+Contact: https://github.com/planetbintang/planetbintang.io/issues
+Preferred-Languages: id, en
+Canonical: https://planetbintang.io/.well-known/security.txt
+Policy: https://github.com/planetbintang/planetbintang.io/security/policy
