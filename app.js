@@ -1,17 +1,16 @@
 const apps=[
- {id:"planet",name:"PlanetBintang",icon:"◎",meta:"Identitas dan pusat utama",type:'Fitur',modal:'fitur',route:"pb://planetbintang/"},
- {id:"marketplace",name:"GitHub Marketplace",icon:"◇",meta:"Penghubung aplikasi eksternal",type:'Fitur',modal:'fitur',route:"pb://marketplace/"},
- {id:"galeri",name:"Galeri",icon:"▧",meta:"Galeri aset dan koleksi",type:'Fitur',modal:'fitur',route:"pb://galeri/"},
- {id:"perpustakaan",name:"Perpustakaan",icon:"▤",meta:"Dokumen dan pustaka",type:'Fitur',modal:'fitur',route:"pb://perpustakaan/"},
+ {id:"planet",name:"PLANETBINTANG",icon:"◎",meta:"Identitas dan pusat utama",type:'Fitur',modal:'fitur',route:"pb://planetbintang/"},
+ {id:"galeri",name:"GALERI",icon:"▧",meta:"Galeri aset dan koleksi",type:'Fitur',modal:'fitur',route:"pb://galeri/"},
+ {id:"perpustakaan",name:"PERPUSTAKAAN",icon:"▤",meta:"Dokumen dan pustaka",type:'Fitur',modal:'fitur',route:"pb://perpustakaan/"},
  {id:"osmedia",name:"OSMEDIA",icon:"▶",meta:"Sistem media",type:'Fitur',modal:'fitur',route:"pb://osmedia/"},
  {id:"rile",name:"RILE",icon:"▱",meta:"Manajer berkas",type:'Fitur',modal:'fitur',route:"pb://rile/"},
  {id:"irc",name:"IRC",icon:"◉",meta:"Komunikasi dan kanal",type:'Fitur',modal:'fitur',route:"pb://irc/"},
  {id:"ai",name:"AI",icon:"✦",meta:"Ruang kecerdasan buatan",type:'Fitur',modal:'fitur',route:"pb://ai/"},
  {id:"aireber",name:"AIREBER",icon:"◇",meta:"Mesin AIREBER",type:'Fitur',modal:'fitur',route:"pb://aireber/"},
  {id:"aircloud",name:"AIRCLOUD",icon:"☁",meta:"Penyimpanan awan",type:'Fitur',modal:'fitur',route:"pb://aircloud/"},
- {id:"ptlelektronik",name:"PTL Elektronik",icon:"⌁",meta:"Sistem elektronik",type:'Fitur',modal:'fitur',route:"pb://ptlelektronik/"},
- {id:"vendordomain",name:"VendorDomain",icon:"◎",meta:"Domain, DNS, hosting",type:'Fitur',modal:'fitur',route:"pb://vendordomain/dashboard/index.html"},
- {id:"pusat_domain",name:"Pusat Domain",icon:"◈",meta:"Pengelolaan domain",type:'Fitur',modal:'fitur',route:"pb://pusat_domain/"},
+ {id:"ptlelektronik",name:"PTL ELEKTRONIK",icon:"⌁",meta:"Sistem elektronik",type:'Fitur',modal:'fitur',route:"pb://ptlelektronik/"},
+ {id:"vendordomain",name:"VENDORDOMAIN",icon:"◎",meta:"Domain, DNS, hosting",type:'Fitur',modal:'fitur',route:"pb://vendordomain/dashboard/index.html"},
+ {id:"pusat_domain",name:"PUSAT DOMAIN",icon:"◈",meta:"Pengelolaan domain",type:'Fitur',modal:'fitur',route:"pb://pusat_domain/"},
 ];
 const sectionCopy={apps:['FITUR PLANETBINTANG','Pusat fitur PlanetBintang'],desktop:['DESKTOP','Ruang kerja aktif'],integrations:['INTEGRASI','Koneksi sistem'],security:['KEAMANAN','Pusat perlindungan'],terminal:['TERMINAL','Command center'],files:['FILE MANAGER','planetbintang/.L']};
 let folderFiles=[['◫','Dokumen','12 item','Folder'],['▧','Desktop','8 item','Folder'],['◌','Unduhan','24 item','Folder'],['▱','Proyek','6 item','Folder'],['◉','Repositori','18 item','Folder'],['⚙','Pengaturan','9 item','Folder'],['✦','AI Workspace.md','18 KB','Markdown'],['◈','Laporan bisnis.pdf','2.4 MB','PDF'],['‹›','config.system.json','8 KB','JSON'],['◉','github.connectors.json','14 KB','Connector'],['▤','pages.pipeline.yml','6 KB','Pipeline']];
@@ -25,7 +24,6 @@ let activeFeature=null;
 const pbApplicationAliases={
  planet:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/control-panel/index.html'},
  planetbintang:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/control-panel/index.html'},
- marketplace:{owner:'planetbintang',repo:'planetbintang.io',path:'integrasi_marketplace/pusat_integrasi.html'},
  galeri:{owner:'planetbintang',repo:'planetbintang.github.io',path:'galeri/admin.html'},
  perpustakaan:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/markdown/index.html'},
  osmedia:{owner:'planetbintang',repo:'planetbintang.github.io',path:'osmedia/index.html'},
