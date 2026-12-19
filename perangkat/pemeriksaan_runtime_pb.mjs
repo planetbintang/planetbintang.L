@@ -20,6 +20,8 @@ assert.equal(pb.parsePbAddress('pb://repo/folder/%2e%2e/rahasia.html'),null);
 assert.equal(pb.parsePbAddress('pb://repo/folder/%5crahasia.html'),null);
 assert.ok(Object.keys(pb.pbApplicationAliases).length>=13,'Seluruh alias aplikasi harus terdaftar.');
 assert.ok(sumber.includes('pbFetchWithTimeout')&&sumber.includes('pbFetchRetry'),'Pengambilan sumber wajib memiliki batas waktu dan percobaan ulang.');
+assert.ok(sumber.includes('const root=parsed.repo')&&sumber.includes('new URL(value.replace'),'Aset root-relative wajib diarahkan ke akar repositori aplikasi.');
+assert.ok(sumber.includes('fetchAsli=window.fetch')&&sumber.includes('xhrAsli=XMLHttpRequest.prototype.open'),'Permintaan fetch dan XHR root-relative wajib diarahkan ke akar aplikasi.');
 assert.ok(sumber.includes('pbStorageNamespace')&&sumber.includes('storage:set'),'Penyimpanan aplikasi wajib terisolasi per aplikasi.');
 assert.ok(sumber.includes("setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups allow-downloads')"),'Kontainer wajib menggunakan sandbox tanpa allow-same-origin.');
 assert.ok(!sumber.includes("allow-scripts allow-same-origin"),'Kontainer tidak boleh membuka akses same-origin.');
