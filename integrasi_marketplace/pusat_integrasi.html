@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Pusat Integrasi Marketplace · PlanetBintang</title>
+<link rel="stylesheet" href="tampilan.css">
+</head>
+<body>
+<main class="pusat">
+<header class="kepala">
+<div class="lambang">PB</div>
+<div><p class="alis">PLANETBINTANG · √ OS</p><h1>PUSAT INTEGRASI MARKETPLACE</h1><p class="ringkas">Pusat pengelolaan koneksi aplikasi eksternal dan GitHub Apps.</p></div>
+</header>
+<section class="status" aria-live="polite">
+<div><span class="titik"></span><strong id="statusUtama">PENGHUBUNG SIAP DIKONFIGURASI</strong></div>
+<p>Belum ada aplikasi Marketplace yang dinyatakan terpasang atau terotorisasi pada sesi ini. Status koneksi hanya berubah setelah proses pemasangan dan otorisasi benar-benar diverifikasi.</p>
+</section>
+<section class="bagian">
+<div class="judul"><div><p class="alis">PENEMUAN APLIKASI</p><h2>GitHub Marketplace</h2></div><a class="tombol utama" href="https://github.com/marketplace?type=apps" target="_blank" rel="noopener noreferrer">JELAJAHI MARKETPLACE ↗</a></div>
+<p class="penjelasan">Pilih aplikasi yang diperlukan dari Marketplace. Periksa pemilik aplikasi, harga, izin repositori, izin akun, dan kebijakan privasinya sebelum memasang.</p>
+<div class="kisi">
+<article class="kartu"><span class="ikon">⌘</span><h3>Integrasi pengembangan</h3><p>Alur kerja, pemeriksaan kode, tinjauan perubahan, dan otomatisasi repositori.</p><a href="https://github.com/marketplace?type=apps" target="_blank" rel="noopener noreferrer">Cari aplikasi ↗</a></article>
+<article class="kartu"><span class="ikon">◇</span><h3>Keamanan dan kepatuhan</h3><p>Pemindaian kerentanan, pemeriksaan dependensi, dan kebijakan keamanan.</p><a href="https://github.com/marketplace?type=apps" target="_blank" rel="noopener noreferrer">Cari aplikasi ↗</a></article>
+<article class="kartu"><span class="ikon">⇧</span><h3>Publikasi dan penyebaran</h3><p>Integrasi pembangunan, hosting, rilis, dan pemantauan penerapan.</p><a href="https://github.com/marketplace?type=apps" target="_blank" rel="noopener noreferrer">Cari aplikasi ↗</a></article>
+<article class="kartu"><span class="ikon">◉</span><h3>Kolaborasi dan notifikasi</h3><p>Penghubung komunikasi, pengelolaan pekerjaan, dan pemberitahuan peristiwa.</p><a href="https://github.com/marketplace?type=apps" target="_blank" rel="noopener noreferrer">Cari aplikasi ↗</a></article>
+</div>
+</section>
+<section class="bagian">
+<div class="judul"><div><p class="alis">AKUN GITHUB</p><h2>Pemasangan dan otorisasi</h2></div><a class="tombol" href="https://github.com/settings/installations" target="_blank" rel="noopener noreferrer">KELOLA PEMASANGAN ↗</a></div>
+<div class="langkah">
+<div><b>01</b><span><strong>Pilih aplikasi</strong><small>Buka halaman aplikasi yang dibutuhkan di GitHub Marketplace.</small></span></div>
+<div><b>02</b><span><strong>Pasang pada akun</strong><small>Tentukan akun atau organisasi serta repositori yang boleh diakses.</small></span></div>
+<div><b>03</b><span><strong>Periksa dan setujui izin</strong><small>Berikan hanya izin minimum yang diperlukan aplikasi.</small></span></div>
+<div><b>04</b><span><strong>Daftarkan penghubung</strong><small>Konfigurasikan identitas aplikasi, layanan backend, dan webhook secara aman.</small></span></div>
+</div>
+</section>
+<section class="bagian">
+<div class="judul"><div><p class="alis">MESIN PENGHUBUNG</p><h2>Gerbang integrasi PlanetBintang</h2></div><span class="label">ARSITEKTUR SIAP</span></div>
+<div class="dua">
+<article class="kartu">
+<h3>Lapisan yang tersedia</h3>
+<ul><li>Daftar penghubung dan metadata aplikasi.</li><li>Pemetaan izin minimum dan alamat layanan.</li><li>Validasi asal layanan dan jalur komunikasi.</li><li>Pengelolaan status pemasangan yang eksplisit.</li><li>Pengarah proses melalui backend yang terautentikasi.</li></ul>
+</article>
+<article class="kartu peringatan">
+<h3>Konfigurasi yang masih diperlukan</h3>
+<ul><li>GitHub App ID dan Client ID milik aplikasi yang dipilih.</li><li>Backend HTTPS untuk OAuth, token instalasi, dan webhook.</li><li>Rahasia privat dan webhook secret di penyimpanan rahasia server.</li><li>Daftar aplikasi Marketplace yang benar-benar akan digunakan.</li></ul>
+<p>Kunci privat dan token akses tidak boleh disimpan di JavaScript, penyimpanan peramban, atau repositori publik.</p>
+</article>
+</div>
+</section>
+<footer>PLANETBINTANG · √ OS · PB:// MARKETPLACE BRIDGE</footer>
+</main>
+<script src="penghubung.js" defer></script>
+</body>
+</html>
