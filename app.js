@@ -107,7 +107,8 @@ async function pbFetchDocument(address){
    html=await response.text();base=raw.substring(0,raw.lastIndexOf('/')+1);
  }
  if(!/^\s*(?:<!doctype html|<html|<head|<body)/i.test(html))throw new Error('Sumber PB:// bukan dokumen HTML. Berkas harus berupa halaman HTML yang dapat dirender.');
- const value={html,base,page,repo:parsed.owner+'/'+parsed.repo,sourceType};
+ const root=parsed.repo==='planetbintang.github.io'?'https://'+parsed.owner+'.github.io/':'https://'+parsed.owner+'.github.io/'+encodeURIComponent(parsed.repo)+'/';
+ const value={html,base,root,page,repo:parsed.owner+'/'+parsed.repo,sourceType};
  pbRuntimeCache.set(cacheKey,{value,savedAt:Date.now()});return value;
 }
 function pbStorageNamespace(item){
@@ -135,9 +136,23 @@ function mountPbApplication(){
    csp.content="default-src https: data: blob:; script-src https: 'unsafe-inline' 'unsafe-eval' blob:; style-src https: 'unsafe-inline'; img-src https: data: blob:; font-src https: data:; connect-src https:; media-src https: data: blob:; frame-src https:; object-src 'none'; base-uri https:; form-action https:;";
    parsed.head.prepend(csp);
    const base=parsed.createElement('base');base.href=source.base;parsed.head.insertBefore(base,csp.nextSibling);
+   parsed.querySelectorAll('[src],[href],[poster],[action],[data]').forEach(element=>{
+     ['src','href','poster','action','data'].forEach(attribute=>{
+       const value=element.getAttribute(attribute);
+       if(value&&value.startsWith('/')&&!value.startsWith('//'))element.setAttribute(attribute,new URL(value.replace(/^\/+/,''),source.root).href);
+     });
+   });
+   parsed.querySelectorAll('[srcset]').forEach(element=>{
+     const value=element.getAttribute('srcset');
+     if(value)element.setAttribute('srcset',value.split(',').map(part=>{const pieces=part.trim().split(/\s+/,2);if(pieces[0].startsWith('/')&&!pieces[0].startsWith('//'))pieces[0]=new URL(pieces[0].replace(/^\/+/,''),source.root).href;return pieces.join(' ');}).join(', '));
+   });
+   parsed.querySelectorAll('style,[style]').forEach(element=>{
+     const property=element.tagName==='STYLE'?'textContent':'style';
+     element[property]=element[property].replace(/url\(\s*(['"]?)\/(?!\/)/g,(match,quote)=>'url('+quote+source.root);
+   });
    const namespace=pbStorageNamespace(item),snapshot=JSON.stringify(pbReadStorage(namespace)).replace(/</g,'\\u003c');
    const bridge=parsed.createElement('script');
-   bridge.textContent="(()=>{'use strict';const kanal='PB://',inicial="+snapshot+";const kirim=(jenis,data={})=>window.parent.postMessage({kanal,jenis,...data},'*');const isi=new Map(inicial);const penyimpanan={get length(){return isi.size},key:i=>Array.from(isi.keys())[i]??null,getItem:k=>isi.has(String(k))?isi.get(String(k)):null,setItem:(k,v)=>{k=String(k);v=String(v);if(k.length>200||v.length>200000)throw new DOMException('Ukuran penyimpanan aplikasi melebihi batas.','QuotaExceededError');isi.set(k,v);kirim('storage:set',{key:k,value:v});},removeItem:k=>{k=String(k);isi.delete(k);kirim('storage:remove',{key:k});},clear:()=>{isi.clear();kirim('storage:clear');}};const buatPenyimpananSesi=()=>{const m=new Map();return {get length(){return m.size},key:i=>Array.from(m.keys())[i]??null,getItem:k=>m.get(String(k))??null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear()};};try{Object.defineProperty(window,'localStorage',{configurable:true,value:penyimpanan});}catch(_){}try{Object.defineProperty(window,'sessionStorage',{configurable:true,value:buatPenyimpananSesi()});}catch(_){}window.PB={navigate:alamat=>kirim('navigasi',{alamat:String(alamat||'')}),close:()=>kirim('tutup'),storage:penyimpanan};window.saveActivity=(app,output)=>kirim('aktivitas',{app:String(app||'Aplikasi').slice(0,100),output:String(output||'').slice(0,20000)});document.addEventListener('click',event=>{const tautan=event.target.closest('a[href]');if(tautan&&String(tautan.getAttribute('href')||'').toLowerCase().startsWith('pb://')){event.preventDefault();kirim('navigasi',{alamat:tautan.getAttribute('href')});}},true);})();";
+   bridge.textContent="(()=>{'use strict';const kanal='PB://',akar="+JSON.stringify(source.root)+",inicial="+snapshot+";const fetchAsli=window.fetch&&window.fetch.bind(window);if(fetchAsli)window.fetch=(input,init)=>{if(typeof input==='string'&&input.startsWith('/')&&!input.startsWith('//'))input=new URL(input.slice(1),akar).href;return fetchAsli(input,init);};const xhrAsli=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(method,url,...args){if(typeof url==='string'&&url.startsWith('/')&&!url.startsWith('//'))url=new URL(url.slice(1),akar).href;return xhrAsli.call(this,method,url,...args);};const kirim=(jenis,data={})=>window.parent.postMessage({kanal,jenis,...data},'*');const isi=new Map(inicial);const penyimpanan={get length(){return isi.size},key:i=>Array.from(isi.keys())[i]??null,getItem:k=>isi.has(String(k))?isi.get(String(k)):null,setItem:(k,v)=>{k=String(k);v=String(v);if(k.length>200||v.length>200000)throw new DOMException('Ukuran penyimpanan aplikasi melebihi batas.','QuotaExceededError');isi.set(k,v);kirim('storage:set',{key:k,value:v});},removeItem:k=>{k=String(k);isi.delete(k);kirim('storage:remove',{key:k});},clear:()=>{isi.clear();kirim('storage:clear');}};const buatPenyimpananSesi=()=>{const m=new Map();return {get length(){return m.size},key:i=>Array.from(m.keys())[i]??null,getItem:k=>m.get(String(k))??null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear()};};try{Object.defineProperty(window,'localStorage',{configurable:true,value:penyimpanan});}catch(_){}try{Object.defineProperty(window,'sessionStorage',{configurable:true,value:buatPenyimpananSesi()});}catch(_){}window.PB={navigate:alamat=>kirim('navigasi',{alamat:String(alamat||'')}),close:()=>kirim('tutup'),storage:penyimpanan,root:akar};window.saveActivity=(app,output)=>kirim('aktivitas',{app:String(app||'Aplikasi').slice(0,100),output:String(output||'').slice(0,20000)});document.addEventListener('click',event=>{const tautan=event.target.closest('a[href]');if(tautan&&String(tautan.getAttribute('href')||'').toLowerCase().startsWith('pb://')){event.preventDefault();kirim('navigasi',{alamat:tautan.getAttribute('href')});}},true);})();";
    const frame=document.createElement('iframe');frame.className='pb-native-frame';
    frame.title='Kontainer aplikasi '+item.name;
    frame.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups allow-downloads');
