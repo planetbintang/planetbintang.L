@@ -184,3 +184,33 @@ Tanda tangan atau persetujuan:
 ---
 
 **Pernyataan pengendalian:** Jangan mengumumkan status merek terdaftar atau kepemilikan eksklusif sebelum nomor permohonan, sertifikat, dan data pemilik diverifikasi melalui sumber resmi.
+
+
+---
+
+## ADDENDUM — PENETAPAN NAMA GRUP DAN HUBUNGAN MEREK
+
+**Nomor dokumen:** PB-LGL-001  
+**Versi pembaruan:** 1.1  
+**Tanggal:** 19 Desember 2026
+
+### A. Nama grup dan identitas bisnis
+
+1. **PLANETBINTANG GROUP** merupakan nama identitas grup usaha untuk kepentingan administrasi dan koordinasi internal.
+2. **PLANETBINTANG** merupakan nama bisnis dan merek utama.
+3. **PUTIHBIRU** merupakan nama merek bisnis dan identitas platform dalam ekosistem PLANETBINTANG.
+4. Penetapan ini tidak dengan sendirinya membentuk perseroan, badan hukum, anak perusahaan, hubungan kepemilikan saham, atau pemisahan badan usaha.
+
+### B. Pemilik yang dinyatakan
+
+Nama yang dicantumkan untuk pencatatan internal: **Nurdin Jaelani, S.Sos.**, warga negara Indonesia. Pencantuman tersebut berdasarkan keterangan yang diberikan dan tetap harus disesuaikan dengan identitas resmi serta bukti kepemilikan yang sah. Dokumen ini tidak menyatakan bahwa pendaftaran merek telah disetujui atau sertifikat telah diterbitkan.
+
+### C. Pengelompokan aset
+
+Aset individu, aset keluarga, aset operasional usaha, aset digital, dan kekayaan intelektual wajib dibukukan secara terpisah. Penggunaan aset oleh grup harus memiliki dasar persetujuan, lisensi, penyertaan, atau pengalihan yang sah. Aset keluarga tidak otomatis menjadi aset bisnis.
+
+### D. Penggunaan dokumen pada situs
+
+Halaman `dokumen_legal.html` merupakan tampilan publik dokumen penetapan internal. Informasi status pendaftaran, badan hukum, izin, dan kepemilikan eksklusif hanya boleh diperbarui setelah diverifikasi dengan dokumen resmi dari instansi berwenang.
+
+**Pernyataan pengendalian:** Dokumen ini adalah catatan administrasi internal dan bukan pengganti akta, pengesahan badan hukum, NIB, sertifikat merek, atau pendapat hukum.
