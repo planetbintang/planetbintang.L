@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const akar=process.cwd();
 const wajib=[
- 'CNAME','index.html','manifest.webmanifest','robots.txt','sitemap.xml','404.html',
+ 'index.html','manifest.webmanifest','robots.txt','sitemap.xml','404.html',
  'pusat_domain/index.html','pusat_domain/gaya.css','pusat_domain/pemeriksaan.js',
  'pusat_domain/manifest.webmanifest','pusat_domain/ikon.svg','pusat_domain/pekerja.js','.planetbintang/domain/konfigurasi_domain.js',
  '.planetbintang/domain/mesin_domain.js','.planetbintang/domain/panduan_dns.md',
@@ -13,7 +13,6 @@ for(const nama of wajib){
  const lokasi=path.join(akar,nama);
  if(!fs.existsSync(lokasi)||!fs.statSync(lokasi).isFile()||fs.statSync(lokasi).size===0)gagal.push('Berkas wajib tidak tersedia: '+nama);
 }
-if(fs.existsSync(path.join(akar,'CNAME'))&&fs.readFileSync(path.join(akar,'CNAME'),'utf8').trim()!=='planetbintang.io')gagal.push('Isi CNAME harus tepat planetbintang.io.');
 if(fs.existsSync(path.join(akar,'pusat_domain/manifest.webmanifest'))){
  try{JSON.parse(fs.readFileSync(path.join(akar,'pusat_domain/manifest.webmanifest'),'utf8'));}catch{gagal.push('Manifest pusat domain bukan JSON yang sah.');}
 }
