@@ -11,7 +11,6 @@ const data=Object.freeze({
   sumber:'/',
   domainKhusus:'CNAME',
   alamatUtama:'https://planetbintang.io/',
-  alamatCadangan:'https://planetbintang.github.io/planetbintang.io/',
   skema:'pb://',
   protokol:'https:',
   dns:Object.freeze({
