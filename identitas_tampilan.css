@@ -1,0 +1,88 @@
+/* PENYERAGAMAN LATAR IDENTITAS MEREK DAN KEPEMILIKAN */
+.identitas_merek{
+  color:#123d70!important;
+  border:1px solid #c9e3f4!important;
+  border-radius:14px!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(239,249,255,.97))!important;
+  box-shadow:0 12px 32px rgba(10,76,128,.12),inset 0 1px 0 #fff!important;
+}
+.identitas_merek:before{
+  opacity:.28!important;
+  background:linear-gradient(115deg,transparent 0 31%,rgba(22,126,194,.07) 31.1%,transparent 31.35%),radial-gradient(circle at 92% 12%,transparent 0 27%,rgba(33,139,204,.09) 27.2%,transparent 27.5%)!important;
+}
+.identitas_merek_kepala .section-kicker{color:#176bb3!important}
+.identitas_merek_kepala h2{color:#073c7b!important;text-shadow:none!important}
+.identitas_merek_kepala p{color:#41688d!important}
+.kartu_merek{
+  border:1px solid #c5dfef!important;
+  border-radius:10px!important;
+  background:linear-gradient(145deg,#fff,#f4faff)!important;
+  box-shadow:0 4px 13px rgba(15,91,145,.07),inset 0 1px 0 #fff!important;
+}
+.kartu_merek:before{opacity:.35}
+.kartu_merek_utama{border-left:4px solid #087bd0!important}
+.kartu_merek_pendamping{border-left:4px solid #4b9ed8!important}
+.merek_lambang,.merek_lambang_putihbiru{
+  border:1px solid #9bcce9!important;
+  border-radius:10px!important;
+  color:#07549b!important;
+  background:linear-gradient(145deg,#fff,#dcefff)!important;
+  text-shadow:none!important;
+  box-shadow:0 4px 12px rgba(15,110,183,.12)!important;
+}
+.merek_jenis{color:#2879b5!important}
+.merek_keterangan h3{color:#073b77!important;text-shadow:none!important}
+.merek_keterangan p{color:#45698a!important}
+.merek_keterangan a,.merek_domain{color:#0869b4!important}
+.kepemilikan_merek{
+  border:1px solid #c5dfef!important;
+  border-radius:10px!important;
+  background:linear-gradient(120deg,#f7fcff,#eaf6ff)!important;
+  box-shadow:inset 0 1px 0 #fff!important;
+}
+.kepemilikan_merek div span{color:#4a7698!important}
+.kepemilikan_merek div strong{color:#073d78!important}
+.kepemilikan_merek>p{border-top-color:#c6e1f2!important;color:#54718b!important}
+.akses_dokumen_legal>a{
+  border:1px solid #b9d9ed!important;
+  background:linear-gradient(110deg,#fff,#edf7ff)!important;
+  box-shadow:0 4px 12px rgba(15,91,145,.07)!important;
+}
+.standar_merek{
+  color:#123d70!important;
+  border:1px solid #c9e3f4!important;
+  border-radius:10px!important;
+  background:linear-gradient(135deg,#fff 0%,#f1f9ff 100%)!important;
+  box-shadow:0 8px 22px rgba(10,76,128,.08),inset 0 1px 0 #fff!important;
+}
+.standar_merek:before{
+  opacity:.35!important;
+  background:linear-gradient(128deg,transparent 0 30%,rgba(22,126,194,.07) 30.15%,transparent 30.4%),radial-gradient(circle at 90% 20%,transparent 0 25%,rgba(33,139,204,.1) 25.2%,transparent 25.5%)!important;
+}
+.standar_merek_label{color:#2879b5!important}
+.standar_merek_judul h3{color:#073c7b!important;text-shadow:none!important}
+.standar_merek_judul p{color:#41688d!important}
+.standar_merek_item{
+  border:1px solid #c5dfef!important;
+  border-radius:10px!important;
+  color:#17496e!important;
+  background:linear-gradient(145deg,#fff,#f1f8ff)!important;
+  box-shadow:0 4px 12px rgba(15,91,145,.07),inset 0 1px 0 #fff!important;
+}
+.standar_merek_item:before{opacity:.22}
+.standar_merek_lambang{
+  border:1px solid #9bcce9!important;
+  border-radius:10px!important;
+  color:#07549b!important;
+  background:linear-gradient(145deg,#fff,#dcefff)!important;
+  text-shadow:none!important;
+  box-shadow:0 3px 10px rgba(15,110,183,.1)!important;
+}
+.standar_merek_item strong{color:#17496e!important;text-shadow:none!important}
+@media(max-width:700px){
+  .identitas_merek{border-radius:10px!important}
+  .kartu_merek{border-radius:9px!important}
+  .kepemilikan_merek{border-radius:9px!important}
+  .standar_merek{border-radius:9px!important}
+  .standar_merek_item{border-radius:9px!important}
+}
