@@ -23,6 +23,8 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Periksa persyaratan domain
+        run: node perangkat/pemeriksaan_domain.mjs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
