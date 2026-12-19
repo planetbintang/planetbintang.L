@@ -67,7 +67,7 @@
       lapisan.querySelector("#kosongSistemAkar").hidden = hasil.length !== 0;
     }
     function buka() { lapisan.hidden = false; document.body.classList.add("sistemAkarTerbuka"); cari.value = ""; kategori = "semua"; lapisan.querySelectorAll("[data-kategori-akar]").forEach(x => x.classList.toggle("aktif", x.dataset.kategoriAkar === kategori)); gambarDaftar(); setTimeout(() => cari.focus(), 30); }
-    function tutup() { lapisan.hidden = true; document.body.classList.remove("sistemAkarTerbuka"); }
+    function tutup() { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); lapisan.hidden = true; document.body.classList.remove("sistemAkarTerbuka"); }
     tombol.addEventListener("click", buka);
     lapisan.querySelectorAll("[data-tutup-akar]").forEach(x => x.addEventListener("click", tutup));
     lapisan.querySelector("[data-perkecil-akar]").addEventListener("click", tutup);
