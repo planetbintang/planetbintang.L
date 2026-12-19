@@ -1,7 +1,7 @@
 # planetbintang/.L — Arsitektur & Desain
 
 ## Arah visual
-Mengikuti referensi V OS Indonesia: desktop biru-kaca futuristik, tetapi dibuat lebih bersih, responsif, dan benar-benar interaktif. Tidak ada gambar referensi yang dijadikan satu-satunya UI; referensi menjadi inspirasi latar, cahaya, ikon kaca, dan komposisi asimetris.
+Mengikuti referensi √ OS Indonesia: desktop biru-kaca futuristik, tetapi dibuat lebih bersih, responsif, dan benar-benar interaktif. Tidak ada gambar referensi yang dijadikan satu-satunya UI; referensi menjadi inspirasi latar, cahaya, ikon kaca, dan komposisi asimetris.
 
 - **Design Movement:** glassmorphism futuristik bertemu desktop utility UI.
 - **Core Principles:** cepat dipindai, berlapis namun ringan, kontrol selalu dekat, setiap aksi punya konteks.
@@ -13,7 +13,7 @@ Mengikuti referensi V OS Indonesia: desktop biru-kaca futuristik, tetapi dibuat 
 - **Typography System:** Inter/system sans untuk data dan kontrol; headline memakai Space Grotesk fallback dengan bobot 700. Ukuran modal mengikuti kepadatan konten.
 - **Brand Essence:** ruang kerja digital lokal untuk pemilik bisnis yang ingin semua alat penting ada di satu desktop. Tegas, cerdas, teratur.
 - **Brand Voice:** singkat, informatif, tidak teknis berlebihan. “Cari apa pun di planetbintang/.L.” dan “Buka alat, bukan tab baru.”
-- **Wordmark & Logo:** kotak V ceklis sebagai marka, disandingkan dengan wordmark planetbintang/.L.
+- **Wordmark & Logo:** kotak bertanda √ sebagai marka, disandingkan dengan wordmark planetbintang/.L.
 - **Signature Brand Color:** `#57d7ff` cyan-glass.
 
 ## Struktur
