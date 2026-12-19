@@ -64,7 +64,7 @@ const appMenus={
  design:[['kanvas','Kanvas'],['aset','Aset'],['ekspor','Ekspor'],['pengaturan','Pengaturan aplikasi']],
  code:[['editor','Editor'],['terminal','Terminal'],['proyek','Proyek'],['pengaturan','Pengaturan aplikasi']],
  files:[['berkas','Berkas'],['aktivitas','Aktivitas'],['penyimpanan','Penyimpanan'],['pengaturan','Pengaturan aplikasi']],
- github:[['repositori','Repositori'],['aktivitas','Aktivitas'],['cabang','Cabang'],['pengaturan','Pengaturan aplikasi']],
+ github:[['aktivitas','Aktivitas'],['cabang','Cabang'],['pengaturan','Pengaturan aplikasi']],
  'github-pages':[['ringkasan','Ringkasan'],['penerbitan','Penerbitan'],['riwayat','Riwayat'],['pengaturan','Pengaturan aplikasi']],
  pdf:[['pembaca','Pembaca'],['halaman','Halaman dokumen'],['anotasi','Anotasi'],['pengaturan','Pengaturan aplikasi']],
  calculator:[['kalkulator','Kalkulator'],['riwayat','Riwayat hitung'],['pengaturan','Pengaturan aplikasi']],
