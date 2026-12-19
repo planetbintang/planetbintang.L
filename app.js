@@ -1,5 +1,6 @@
 const apps=[
  {id:"planet",name:"PlanetBintang",icon:"◎",meta:"Identitas dan pusat utama",type:'Fitur',modal:'fitur',route:"pb://planetbintang/"},
+ {id:"marketplace",name:"GitHub Marketplace",icon:"◇",meta:"Penghubung aplikasi eksternal",type:'Fitur',modal:'fitur',route:"pb://marketplace/"},
  {id:"galeri",name:"Galeri",icon:"▧",meta:"Galeri aset dan koleksi",type:'Fitur',modal:'fitur',route:"pb://galeri/"},
  {id:"perpustakaan",name:"Perpustakaan",icon:"▤",meta:"Dokumen dan pustaka",type:'Fitur',modal:'fitur',route:"pb://perpustakaan/"},
  {id:"osmedia",name:"OSMEDIA",icon:"▶",meta:"Sistem media",type:'Fitur',modal:'fitur',route:"pb://osmedia/"},
@@ -24,6 +25,7 @@ let activeFeature=null;
 const pbApplicationAliases={
  planet:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/control-panel/index.html'},
  planetbintang:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/control-panel/index.html'},
+ marketplace:{owner:'planetbintang',repo:'planetbintang.io',path:'integrasi_marketplace/pusat_integrasi.html'},
  galeri:{owner:'planetbintang',repo:'planetbintang.github.io',path:'galeri/admin.html'},
  perpustakaan:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/markdown/index.html'},
  osmedia:{owner:'planetbintang',repo:'planetbintang.github.io',path:'osmedia/index.html'},
