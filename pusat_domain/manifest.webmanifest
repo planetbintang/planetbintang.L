@@ -1,0 +1,11 @@
+{
+  "name": "Pusat Domain PlanetBintang",
+  "short_name": "PB Domain",
+  "description": "Pemeriksaan domain, DNS, HTTPS, dan GitHub Pages PlanetBintang.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf7ff",
+  "theme_color": "#087fc7",
+  "lang": "id-ID"
+}
