@@ -145,3 +145,9 @@
 #modalLayer .modal-card.desktop-modal .app-bottom-actions .app-home-button,#modalLayer .modal-card.desktop-modal .app-bottom-actions .app-back-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:104px;min-height:36px;margin:0;padding:0 18px;border:1px solid #8fc2e5;border-radius:5px;background:linear-gradient(180deg,#fff,#e5f4ff);color:#07558f;font:800 11px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;white-space:nowrap;box-shadow:0 3px 9px rgba(21,95,150,.08)}
 #modalLayer .modal-card.desktop-modal .app-bottom-actions .app-home-button:hover,#modalLayer .modal-card.desktop-modal .app-bottom-actions .app-back-button:hover{background:#d8efff;border-color:#4d9dd2}
 #modalLayer .modal-card.desktop-modal .app-bottom-actions .app-back-button span{display:none}
+
+/* Kontainer aplikasi PB:// terisolasi dari sistem utama */
+.pb-native-root{display:flex;flex-direction:column;min-height:clamp(300px,68vh,980px);background:#f4faff;isolation:isolate}
+.pb-native-frame{display:block;flex:1 1 auto;width:100%;height:clamp(560px,70vh,1000px);min-height:560px;border:0;background:#fff;color:#173e60}
+@media(max-width:700px){.pb-native-root{min-height:66vh}.pb-native-frame{height:68vh;min-height:460px}}
+@media(prefers-reduced-motion:reduce){.pb-runtime-orbit{animation:none}}
