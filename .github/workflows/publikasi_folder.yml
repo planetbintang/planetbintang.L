@@ -1,0 +1,101 @@
+name: Publikasi Folder Pilihan
+
+on:
+  workflow_dispatch:
+    inputs:
+      folder_sumber:
+        description: Folder sumber yang akan diterbitkan, relatif terhadap akar repositori
+        required: true
+        default: .
+        type: string
+      jalur_url:
+        description: Jalur alamat tujuan di situs, gunakan . untuk alamat utama
+        required: true
+        default: .
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publikasi-github-pages
+  cancel-in-progress: true
+
+jobs:
+  terbitkan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode repositori
+        uses: actions/checkout@v4
+
+      - name: Periksa folder sumber dan tujuan
+        id: jalur
+        shell: bash
+        env:
+          SUMBER: ${{ inputs.folder_sumber }}
+          TUJUAN: ${{ inputs.jalur_url }}
+        run: |
+          set -euo pipefail
+          sumber="${SUMBER:-.}"
+          tujuan="${TUJUAN:-.}"
+          sumber="${sumber#./}"
+          tujuan="${tujuan#/}"
+          tujuan="${tujuan%/}"
+          [[ -n "$sumber" ]] || sumber="."
+          [[ -n "$tujuan" ]] || tujuan="."
+          if [[ "$sumber" == /* || "$sumber" == *".."* || "$tujuan" == /* || "$tujuan" == *".."* ]]; then
+            echo "Jalur tidak aman: jalur absolut dan segmen .. tidak diizinkan."
+            exit 1
+          fi
+          if [[ ! -d "$sumber" ]]; then
+            echo "Folder sumber tidak ditemukan: $sumber"
+            exit 1
+          fi
+          echo "sumber=$sumber" >> "$GITHUB_OUTPUT"
+          echo "tujuan=$tujuan" >> "$GITHUB_OUTPUT"
+
+      - name: Siapkan berkas situs
+        shell: bash
+        env:
+          SUMBER: ${{ steps.jalur.outputs.sumber }}
+          TUJUAN: ${{ steps.jalur.outputs.tujuan }}
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          if [[ "$TUJUAN" == "." ]]; then
+            tujuan_dir="_site"
+          else
+            tujuan_dir="_site/$TUJUAN"
+            mkdir -p "$tujuan_dir"
+          fi
+          cp -a "$SUMBER/." "$tujuan_dir/"
+          if [[ ! -f "$tujuan_dir/index.html" ]]; then
+            echo "Peringatan: index.html tidak ditemukan pada lokasi tujuan."
+          fi
+          touch _site/.nojekyll
+
+      - name: Konfigurasi GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Unggah hasil publikasi
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Terbitkan ke GitHub Pages
+        id: terbit
+        uses: actions/deploy-pages@v4
+
+      - name: Tampilkan alamat hasil publikasi
+        shell: bash
+        env:
+          ALAMAT: ${{ steps.terbit.outputs.page_url }}
+          TUJUAN: ${{ steps.jalur.outputs.tujuan }}
+        run: |
+          if [[ "$TUJUAN" == "." ]]; then
+            echo "Alamat situs: $ALAMAT" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Alamat situs: ${ALAMAT%/}/$TUJUAN/" >> "$GITHUB_STEP_SUMMARY"
+          fi
