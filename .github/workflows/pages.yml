@@ -36,12 +36,16 @@ jobs:
     steps:
       - name: Ambil kode repositori
         uses: actions/checkout@v4
-      - name: Validasi sintaks dan runtime PB
+      - name: Validasi sintaks dan integrasi
         run: |
           set -euo pipefail
           node --check app.js
           node --check integrasi_marketplace/penghubung.js
+          node --check integrasi_chatgpt/penghubung.js
+          node --check integrasi_chatgpt/peluncur.js
+          node --check layanan_ai/pekerja.js
           node perangkat/pemeriksaan_runtime_pb.mjs
+          node perangkat/pemeriksaan_integrasi_chatgpt.mjs
       - name: Siapkan GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -78,6 +82,9 @@ jobs:
           if [[ -z "$(find hasil_publikasi -mindepth 1 -print -quit)" ]]; then
             echo "Folder publikasi kosong."
             exit 1
+          fi
+          if [[ "$sumber" == "." ]]; then
+            sed -i '/<script src="app.js"><\/script>/a\  <script src="./integrasi_chatgpt/peluncur.js" defer></script>' hasil_publikasi/index.html
           fi
           echo "Folder publikasi aktif: $sumber"
       - name: Unggah hasil publikasi
