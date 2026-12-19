@@ -11,6 +11,7 @@ vm.runInNewContext(sumber.slice(awal,akhir)+';globalThis.__pb={parsePbAddress,pb
 const pb=konteks.__pb;
 assert.equal(pb.parsePbAddress('pb://planetbintang/').repo,'planetbintang.io');
 assert.equal(pb.parsePbAddress('pb://marketplace/').path,'integrasi_marketplace/pusat_integrasi.html');
+assert.equal(pb.parsePbAddress('pb://chatgpt/').path,'integrasi_chatgpt/index.html');
 assert.equal(pb.parsePbAddress('pb://galeri/').path,'galeri/admin.html');
 assert.equal(pb.parsePbAddress('pb://planetbintang/galeri/index.html').repo,'galeri');
 assert.equal(pb.pbPageUrl(pb.parsePbAddress('pb://galeri/')),'https://planetbintang.github.io/galeri/admin.html');
@@ -27,6 +28,7 @@ assert.ok(sumber.includes("setAttribute('sandbox','allow-scripts allow-forms all
 assert.ok(!sumber.includes("allow-scripts allow-same-origin"),'Kontainer tidak boleh membuka akses same-origin.');
 assert.ok(sumber.includes("event.source!==frame.contentWindow"),'Pesan dari kontainer harus diverifikasi sumbernya.');
 assert.ok(existsSync(new URL('../integrasi_marketplace/pusat_integrasi.html',import.meta.url)),'Pusat Marketplace harus tersedia.');
+assert.ok(existsSync(new URL('../integrasi_chatgpt/index.html',import.meta.url)),'Aplikasi ChatGPT harus tersedia.');
 assert.ok(existsSync(new URL('../integrasi_marketplace/penghubung.js',import.meta.url)),'Penghubung Marketplace harus tersedia.');
 const penghubung=readFileSync(new URL('../integrasi_marketplace/penghubung.js',import.meta.url),'utf8');
 new vm.Script(penghubung,{filename:'penghubung.js'});
