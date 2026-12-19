@@ -118,7 +118,7 @@ function openModal(type,name,restoring=false){
  appWorkspaceMarkup=modalContent.innerHTML;
  const menu=appMenus[type]||appMenus.default;
  const nav=menu.map(([id,label],i)=>'<button class="app-menu-item '+(i===0?'active':'')+'" data-app-view="'+id+'">'+label+'</button>').join('');
- modalContent.innerHTML='<div class="app-topline"><div class="app-topline-title"><span class="app-topline-mark">PB</span><span><strong>'+title+'</strong><small>planetbintang.L · ruang aplikasi</small></span></div><button class="app-back-button" id="appBackButton" type="button"><span aria-hidden="true">←</span> KEMBALI</button></div><nav class="app-local-menu" aria-label="Menu aplikasi">'+nav+'</nav><div class="app-canvas"><div class="app-canvas-inner" id="appCanvasContent">'+appWorkspaceMarkup+'</div></div>';
+ modalContent.innerHTML='<div class="app-topline"><div class="app-topline-title"><span class="app-topline-mark">PB</span><span><strong>'+title+'</strong><small>planetbintang.L · ruang aplikasi</small></span></div></div><nav class="app-local-menu" aria-label="Menu aplikasi">'+nav+'</nav><div class="app-canvas"><div class="app-canvas-inner" id="appCanvasContent">'+appWorkspaceMarkup+'</div></div><button class="app-back-button" id="appBackButton" type="button">Kembali</button>';
  modalLayer.hidden=false;document.body.style.overflow='hidden';modalCard.classList.add('desktop-modal');
  if(document.documentElement.requestFullscreen&&!document.fullscreenElement&&window.matchMedia('(min-width: 701px)').matches)document.documentElement.requestFullscreen().catch(()=>{});
  $('#appBackButton').onclick=goBackApp;
