@@ -21,14 +21,103 @@ function loadStaticProfile(){applyStaticProfile(staticProfile);fetch('.L-device-
 loadStaticProfile();
 function renderApps(list=apps){grid.innerHTML=list.map(a=>`<button class="app-card" data-app="${a.id}"><span class="app-icon">${a.icon}</span><span class="app-name">${a.name}</span><span class="app-meta">${a.meta}</span></button>`).join('');document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{const item=list.find(a=>a.id===b.dataset.app);if(item)openFeature(item);});}
 let activeFeature=null;
-function parsePbAddress(uri){const value=String(uri||'').trim().replace(/^pb:\/\//i,'').replace(/^\/+|\/+$/g,'');if(!value)return null;const parts=value.split('/').filter(Boolean);if(parts[0]==='planetbintang'||parts[0]==='github'){if(!parts[1])return null;return {owner:parts[0],repo:parts[1],path:parts.slice(2).join('/')||'index.html'};}const aliases={planet:'planetbintang',galeri:'galeri',perpustakaan:'perpustakaan',osmedia:'osmedia',rile:'rile',irc:'irc',ai:'ai',aireber:'aireber',aircloud:'aircloud',ptlelektronik:'ptlelektronik',vendordomain:'vendordomain',pusat_domain:'pusat_domain'};return {owner:'planetbintang',repo:aliases[parts[0]]||parts[0],path:parts.slice(1).join('/')||'index.html'};}
-function resolvePbRoute(uri){const parsed=parsePbAddress(uri);if(!parsed)return null;return 'https://'+parsed.owner+'.github.io/'+parsed.repo+'/'+parsed.path;}
-
+function parsePbAddress(uri){
+ const value=String(uri||'').trim().replace(/^pb:\/\//i,'').replace(/^\/+|\/+$/g,'');
+ if(!value)return null;
+ const parts=value.split('/').filter(Boolean).map(part=>{try{return decodeURIComponent(part)}catch(_){return part}});
+ let owner='planetbintang',repo='',path='index.html';
+ if(parts[0]==='planetbintang'||parts[0]==='github'){
+   owner=parts[0];repo=parts[1]||'';path=parts.slice(2).join('/')||'index.html';
+ }else{
+   const aliases={planet:'planetbintang',galeri:'galeri',perpustakaan:'perpustakaan',osmedia:'osmedia',rile:'rile',irc:'irc',ai:'ai',aireber:'aireber',aircloud:'aircloud',ptlelektronik:'ptlelektronik',vendordomain:'vendordomain',pusat_domain:'pusat_domain'};
+   repo=aliases[parts[0]]||parts[0];path=parts.slice(1).join('/')||'index.html';
+ }
+ const segmen=path.split('/');
+ if(!/^[a-zA-Z0-9_.-]+$/.test(owner)||!/^[a-zA-Z0-9_.-]+$/.test(repo)||!repo||repo==='.'||repo==='..'||segmen.some(x=>!x||x==='.'||x==='..'||x.includes('\\')||x.includes('\0')))return null;
+ return {owner,repo,path};
+}
+function resolvePbRoute(uri){
+ const parsed=parsePbAddress(uri);if(!parsed)return null;
+ return 'https://'+parsed.owner+'.github.io/'+encodeURIComponent(parsed.repo)+'/'+parsed.path.split('/').map(encodeURIComponent).join('/');
+}
 const pbRuntimeCache=new Map();
-function pbRuntimeSource(address){const parsed=parsePbAddress(address);if(!parsed||!['planetbintang','github'].includes(parsed.owner)||!/^[a-zA-Z0-9_.-]+$/.test(parsed.repo)||parsed.repo==='.'||parsed.repo==='..')throw new Error('Alamat PB tidak diizinkan. Gunakan pb://planetbintang/nama_repositori atau pb://github/nama_repositori.');const page='https://'+parsed.owner+'.github.io/'+parsed.repo+'/'+parsed.path;return {parsed,page};}
-async function pbFetchDocument(address){const {parsed,page}=pbRuntimeSource(address);const cacheKey=parsed.owner+'/'+parsed.repo+'/'+parsed.path;if(pbRuntimeCache.has(cacheKey))return pbRuntimeCache.get(cacheKey);let response=await fetch(page,{headers:{Accept:'text/html'},cache:'no-store'});let html='',base=page.substring(0,page.lastIndexOf('/')+1);if(response.ok){html=await response.text();}else{const api='https://api.github.com/repos/'+parsed.owner+'/'+parsed.repo+'/contents/'+parsed.path;const meta=await fetch('https://api.github.com/repos/'+parsed.owner+'/'+parsed.repo,{headers:{Accept:'application/vnd.github+json'}});if(!meta.ok)throw new Error('Repositori '+parsed.owner+'/'+parsed.repo+' tidak dapat diakses.');const repoInfo=await meta.json();const file=await fetch(api+'?ref='+encodeURIComponent(repoInfo.default_branch),{headers:{Accept:'application/vnd.github+json'}});if(!file.ok)throw new Error('Berkas '+parsed.path+' tidak ditemukan pada repositori.');const record=await file.json();if(!record.download_url)throw new Error('Sumber berkas tidak menyediakan alamat unduhan.');const raw=await fetch(record.download_url);if(!raw.ok)throw new Error('Gagal mengambil isi aplikasi dari repositori.');html=await raw.text();base='https://raw.githubusercontent.com/'+parsed.owner+'/'+parsed.repo+'/'+repoInfo.default_branch+'/'+parsed.path.split('/').slice(0,-1).join('/')+'/';}
-const result={html,base,page,repo:parsed.owner+'/'+parsed.repo};pbRuntimeCache.set(cacheKey,result);return result;}
-async function mountPbApplication(){const root=$('#pbNativeRoot');if(!root||!activeFeature)return;const item=activeFeature;const status=modalContent.querySelector('[data-runtime-status]');try{const source=await pbFetchDocument(item.route);if(!root.isConnected||!appCurrent||appCurrent.type!=='fitur')return;const parsed=new DOMParser().parseFromString(source.html,'text/html');const fragment=document.createElement('div');fragment.className='pb-native-document';const base=source.base;const nodes=Array.from(parsed.body.childNodes);for(const node of nodes){if(node.nodeName==='SCRIPT')continue;const clone=document.importNode(node,true);fragment.appendChild(clone);}fragment.querySelectorAll('[src],[href],[poster],[action]').forEach(el=>{for(const attr of ['src','href','poster','action']){const raw=el.getAttribute(attr);if(raw&&!/^(?:#|data:|blob:|javascript:|mailto:|tel:)/i.test(raw)){try{el.setAttribute(attr,new URL(raw,base).href);}catch(_){}}}});root.replaceChildren(fragment);parsed.querySelectorAll('link[rel="stylesheet"][href]').forEach(link=>{const el=document.createElement('link');el.rel='stylesheet';el.href=new URL(link.getAttribute('href'),base).href;root.prepend(el);});parsed.querySelectorAll('style').forEach(style=>{const el=document.createElement('style');el.textContent=style.textContent;root.prepend(el);});const scripts=Array.from(parsed.querySelectorAll('script'));for(const original of scripts){const script=document.createElement('script');for(const attr of original.attributes){if(attr.name==='src')script.src=new URL(attr.value,base).href;else if(attr.name!=='integrity'&&attr.name!=='crossorigin')script.setAttribute(attr.name,attr.value);}if(!original.src)script.textContent=original.textContent;root.appendChild(script);if(script.src)await new Promise(resolve=>{script.onload=resolve;script.onerror=resolve;});}if(status)status.textContent='Aplikasi dimuat dalam kontainer sistem. Sumber: '+source.repo+' · '+source.page;}catch(error){root.innerHTML='<section class="pb-runtime-error"><strong>Lapisan aplikasi belum dapat dimuat</strong><p>'+String(error.message||error).replace(/[<>]/g,'')+'</p><small>Periksa akses publik repositori, nama berkas, dan ketersediaan GitHub Pages.</small></section>';if(status)status.textContent='Transport PB:// gagal memuat sumber. Browser tetap tersedia untuk membuka alamat web secara langsung.';}}
+let pbRuntimeGeneration=0;
+function pbRuntimeSource(address){
+ const parsed=parsePbAddress(address);
+ if(!parsed)throw new Error('Alamat PB:// tidak sah. Gunakan pb://planetbintang/nama_repositori/berkas.');
+ const page='https://'+parsed.owner+'.github.io/'+encodeURIComponent(parsed.repo)+'/'+parsed.path.split('/').map(encodeURIComponent).join('/');
+ return {parsed,page};
+}
+async function pbFetchDocument(address){
+ const {parsed,page}=pbRuntimeSource(address);
+ const cacheKey=parsed.owner+'/'+parsed.repo+'/'+parsed.path;
+ if(pbRuntimeCache.has(cacheKey))return pbRuntimeCache.get(cacheKey);
+ let html='',base=page.substring(0,page.lastIndexOf('/')+1),pageError=null;
+ try{
+   const response=await fetch(page,{headers:{Accept:'text/html'},cache:'no-store'});
+   if(response.ok){html=await response.text();}
+   else pageError=new Error('GitHub Pages mengembalikan status '+response.status+'.');
+ }catch(error){pageError=error;}
+ if(!html){
+   const api='https://api.github.com/repos/'+encodeURIComponent(parsed.owner)+'/'+encodeURIComponent(parsed.repo);
+   const meta=await fetch(api,{headers:{Accept:'application/vnd.github+json'}});
+   if(!meta.ok)throw new Error('Repositori '+parsed.owner+'/'+parsed.repo+' tidak dapat diakses. '+(pageError?.message||''));
+   const repoInfo=await meta.json(),branch=repoInfo.default_branch||'main';
+   const raw='https://raw.githubusercontent.com/'+parsed.owner+'/'+parsed.repo+'/'+encodeURIComponent(branch)+'/'+parsed.path.split('/').map(encodeURIComponent).join('/');
+   const response=await fetch(raw,{headers:{Accept:'text/html'},cache:'no-store'});
+   if(!response.ok)throw new Error('Berkas '+parsed.path+' tidak ditemukan pada cabang '+branch+'.');
+   html=await response.text();base=raw.substring(0,raw.lastIndexOf('/')+1);
+ }
+ if(!/^\s*(?:<!doctype html|<html|<head|<body)/i.test(html))throw new Error('Sumber PB:// bukan dokumen HTML yang dapat dijalankan.');
+ const result={html,base,page,repo:parsed.owner+'/'+parsed.repo};
+ pbRuntimeCache.set(cacheKey,result);return result;
+}
+function mountPbApplication(){
+ const root=$('#pbNativeRoot');if(!root||!activeFeature)return;
+ const item=activeFeature,status=modalContent.querySelector('[data-runtime-status]'),generation=++pbRuntimeGeneration;
+ root.replaceChildren();
+ const loading=document.createElement('div');loading.className='pb-runtime-loading';
+ loading.innerHTML='<span class="pb-runtime-orbit"></span><strong>Memuat aplikasi dari repositori</strong><small>PB:// sedang mengambil dokumen, aset, dan sumber aplikasi.</small>';
+ root.appendChild(loading);
+ pbFetchDocument(item.route).then(source=>{
+   if(generation!==pbRuntimeGeneration||!root.isConnected||!appCurrent||appCurrent.type!=='fitur')return;
+   const parsed=new DOMParser().parseFromString(source.html.replace(/window\.parent\.saveActivity/g,'window.saveActivity').replace(/\bparent\.saveActivity/g,'window.saveActivity'),'text/html');
+   if(!parsed.head){const head=parsed.createElement('head');parsed.documentElement.prepend(head);}
+   parsed.querySelectorAll('base').forEach(node=>node.remove());
+   const base=parsed.createElement('base');base.href=source.base;parsed.head.prepend(base);
+   const csp=parsed.createElement('meta');csp.httpEquiv='Content-Security-Policy';
+   csp.content="default-src https: data: blob:; script-src https: 'unsafe-inline' 'unsafe-eval' blob:; style-src https: 'unsafe-inline'; img-src https: data: blob:; font-src https: data:; connect-src https:; media-src https: data: blob:; frame-src https:; object-src 'none'; base-uri https:; form-action https:;";
+   parsed.head.prepend(csp);
+   const bridge=parsed.createElement('script');
+   bridge.textContent="(()=>{'use strict';const kirim=(jenis,data={})=>window.parent.postMessage({kanal:'PB://',jenis,...data},'*');window.saveActivity=(app,output)=>kirim('aktivitas',{app:String(app||'Aplikasi').slice(0,100),output:String(output||'').slice(0,20000)});window.PB={navigate:alamat=>kirim('navigasi',{alamat:String(alamat||'')}),close:()=>kirim('tutup')};})();";
+   parsed.head.insertBefore(bridge,parsed.head.children[1]||null);
+   const frame=document.createElement('iframe');frame.className='pb-native-frame';
+   frame.title='Kontainer aplikasi '+item.name;
+   frame.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups allow-downloads');
+   frame.setAttribute('referrerpolicy','no-referrer');
+   frame.setAttribute('loading','eager');
+   frame.srcdoc='<!doctype html>'+parsed.documentElement.outerHTML;
+   root.replaceChildren(frame);
+   window.__pbActiveFrame=frame;
+   if(status)status.textContent='Aplikasi aktif · '+source.repo+' · '+source.page+' · kontainer terisolasi.';
+ }).catch(error=>{
+   if(generation!==pbRuntimeGeneration||!root.isConnected)return;
+   const panel=document.createElement('section');panel.className='pb-runtime-error';
+   const title=document.createElement('strong');title.textContent='Aplikasi tidak dapat dimuat';
+   const detail=document.createElement('p');detail.textContent=String(error.message||error);
+   const note=document.createElement('small');note.textContent='Periksa repositori publik, berkas index.html, cabang publikasi, dan ketersediaan GitHub Pages.';
+   panel.append(title,detail,note);root.replaceChildren(panel);
+   if(status)status.textContent='PB:// gagal mengambil sumber aplikasi.';
+ });
+}
+window.addEventListener('message',event=>{
+ const frame=window.__pbActiveFrame;
+ if(!frame||event.source!==frame.contentWindow||!event.data||event.data.kanal!=='PB://')return;
+ const data=event.data;
+ if(data.jenis==='aktivitas'&&typeof saveActivity==='function')saveActivity(String(data.app||'Aplikasi').slice(0,100),String(data.output||'').slice(0,20000));
+ if(data.jenis==='navigasi'&&typeof data.alamat==='string'&&/^pb:\/\//i.test(data.alamat))openInternalAddress(data.alamat);
+ if(data.jenis==='tutup')closeModal();
+});
 function openFeature(item){activeFeature=item;openModal('fitur',item.name);}
 function tpl(title,kicker,html){modalTitle.textContent=title;modalKicker.textContent=kicker;modalContent.innerHTML=html;modalLayer.hidden=false;document.body.style.overflow='hidden';}
 const templates={
