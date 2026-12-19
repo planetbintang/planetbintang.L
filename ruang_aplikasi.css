@@ -183,3 +183,148 @@
 .pb-profile-head div{display:grid;gap:4px;min-width:0}.pb-profile-head strong{color:#124d79;font-size:13px}.pb-profile-head small{color:#68869e;font-size:11px;overflow-wrap:anywhere}
 .pb-profile-detail{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #e0edf6;font-size:11px}.pb-profile-detail span{color:#68869e}.pb-profile-detail strong{color:#0874bd}
 @media(max-width:620px){.app-akses{gap:5px;padding:7px;min-height:52px;flex-wrap:wrap}.app-akses-cari{flex:1 1 100%;min-height:36px}.app-akses-cari-tombol,.app-akses-tombol,.app-akses-profil{min-height:34px;padding:0 9px;font-size:9px}.app-akses-pemisah{display:none}.pb-auth-methods{grid-template-columns:1fr}.pb-auth-social{grid-template-columns:1fr}}
+
+
+/* Ruang aplikasi PB:// bertepi penuh dengan tata letak sistem desktop dan ponsel */
+#modalLayer .modal-card.desktop-modal{
+  inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;
+  margin:0;padding:0;border:0;border-radius:0;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(111,190,239,.16),transparent 42%),
+    linear-gradient(145deg,#f7fbff 0%,#eaf5fd 52%,#dcecf8 100%);
+}
+#modalLayer .modal-card.desktop-modal>.modal-content{width:100%;height:100%;min-width:0;min-height:0}
+#modalLayer .modal-card.desktop-modal .app-topline,
+#modalLayer .modal-card.desktop-modal .app-akses,
+#modalLayer .modal-card.desktop-modal .app-local-menu{width:100%;box-sizing:border-box}
+#modalLayer .modal-card.desktop-modal .app-topline{
+  min-height:clamp(48px,6.5vh,68px);padding:8px clamp(12px,2vw,28px);
+  border-bottom:1px solid #c5dbea;background:linear-gradient(180deg,#fff 0%,#f4f9fd 100%);
+  box-shadow:0 2px 8px rgba(24,75,113,.06)
+}
+#modalLayer .modal-card.desktop-modal .app-akses{
+  min-height:clamp(46px,6vh,60px);padding:7px clamp(10px,1.8vw,24px);
+  border-bottom:1px solid #c7dce9;background:linear-gradient(180deg,#f8fcff,#eaf4fb)
+}
+#modalLayer .modal-card.desktop-modal .app-local-menu{
+  min-height:clamp(36px,4.8vh,48px);padding:4px clamp(10px,1.8vw,24px);
+  border-bottom:1px solid #bfd6e6;background:#eaf3fa
+}
+#modalLayer .modal-card.desktop-modal .app-menu-item{
+  border:1px solid transparent;border-radius:4px;color:#315c7b;
+  transition:background .16s,border-color .16s,box-shadow .16s
+}
+#modalLayer .modal-card.desktop-modal .app-menu-item.active,
+#modalLayer .modal-card.desktop-modal .app-menu-item:hover{
+  border-color:#a9cde3;background:linear-gradient(180deg,#fff,#edf6fc);
+  color:#075b98;box-shadow:inset 0 1px #fff,0 1px 3px rgba(20,72,111,.08)
+}
+#modalLayer .modal-card.desktop-modal .app-canvas:has(.feature-runtime){
+  display:flex;flex:1 1 auto;min-height:0;width:100%;padding:0;overflow:hidden;
+  justify-content:stretch;align-items:stretch;background:#dceaf5
+}
+#modalLayer .modal-card.desktop-modal .app-canvas-inner:has(.feature-runtime){
+  display:flex;flex:1 1 auto;flex-direction:column;width:100%;max-width:none;
+  min-width:0;min-height:0;height:100%;margin:0;padding:0;overflow:hidden;
+  border:0;border-radius:0;background:#e8f2f9;box-shadow:none
+}
+#modalLayer .modal-card.desktop-modal .feature-runtime{
+  display:flex;flex:1 1 auto;flex-direction:column;gap:0;width:100%;min-width:0;
+  min-height:0;height:100%;overflow:hidden;background:#e7f0f7
+}
+#modalLayer .modal-card.desktop-modal .feature-runtime>.builder-toolbar{
+  display:flex;flex:0 0 auto;align-items:center;gap:12px;min-height:48px;
+  padding:7px clamp(10px,1.6vw,22px);border:0;border-bottom:1px solid #b9d1e2;
+  border-radius:0;background:linear-gradient(180deg,#fff,#edf5fb);
+  box-shadow:0 1px 4px rgba(16,62,96,.07);color:#173f5e
+}
+#modalLayer .modal-card.desktop-modal .feature-runtime .builder-toolbar .app-logo{
+  display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;
+  border:1px solid #b6d5e9;border-radius:7px;background:linear-gradient(145deg,#fff,#dceefa);
+  color:#0868a8;font-size:17px
+}
+#modalLayer .modal-card.desktop-modal .feature-runtime .builder-toolbar>div{display:grid;gap:2px;min-width:0}
+#modalLayer .modal-card.desktop-modal .feature-runtime .builder-toolbar strong{
+  color:#174b70;font-size:clamp(11px,1vw,13px);font-weight:750
+}
+#modalLayer .modal-card.desktop-modal .feature-runtime .builder-toolbar small{
+  color:#66849a;font-size:clamp(8px,.75vw,10px)
+}
+#modalLayer .modal-card.desktop-modal .feature-runtime .builder-toolbar .tag{margin-left:auto}
+#modalLayer .modal-card.desktop-modal .feature-runtime-status{
+  flex:0 0 auto;margin-left:auto;padding:5px 9px;border:1px solid #c3dce9;
+  border-radius:4px;background:#f6fbfe;color:#52738b;font:700 9px/1.2 Inter,system-ui,sans-serif;
+  letter-spacing:.055em;white-space:nowrap
+}
+#modalLayer .modal-card.desktop-modal .pb-native-root{
+  position:relative;display:flex;flex:1 1 auto;width:100%;min-width:0;min-height:0;
+  height:100%;max-height:none;margin:0;padding:0;overflow:hidden;isolation:isolate;
+  border:0;border-radius:0;background:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)
+}
+#modalLayer .modal-card.desktop-modal .pb-native-frame{
+  display:block;flex:1 1 auto;width:100%;height:100%;min-width:0;min-height:0;
+  margin:0;padding:0;border:0;border-radius:0;background:#fff
+}
+#modalLayer .modal-card.desktop-modal .pb-runtime-loading{
+  display:flex;flex:1;min-height:0;align-items:center;justify-content:center;
+  background:
+    linear-gradient(rgba(18,89,137,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(18,89,137,.025) 1px,transparent 1px),
+    linear-gradient(145deg,#f8fcff,#e8f4fb);
+  background-size:28px 28px,28px 28px,auto;color:#315f7e
+}
+#modalLayer .modal-card.desktop-modal .pb-runtime-loading strong{font-size:clamp(13px,1.2vw,17px)}
+#modalLayer .modal-card.desktop-modal .pb-runtime-loading small{font-size:clamp(10px,.85vw,12px)}
+#modalLayer .modal-card.desktop-modal .app-bottom-actions{
+  flex:0 0 auto;min-height:48px;margin:0;padding:5px 14px max(5px,env(safe-area-inset-bottom));
+  border-top:1px solid #bfd5e4;background:linear-gradient(180deg,#f8fcff,#eaf3f9);
+  box-shadow:0 -2px 8px rgba(20,70,105,.045)
+}
+#modalLayer .modal-card.desktop-modal .app-bottom-actions .app-home-button,
+#modalLayer .modal-card.desktop-modal .app-bottom-actions .app-back-button{
+  min-width:92px;min-height:34px;border:1px solid #a9c9df;border-radius:4px;
+  background:linear-gradient(180deg,#fff 0%,#e6f1f8 100%);color:#17577f;
+  box-shadow:inset 0 1px #fff,0 1px 2px rgba(24,73,108,.1);
+  font-size:10px;letter-spacing:.045em
+}
+#modalLayer .modal-card.desktop-modal .app-bottom-actions .app-home-button:active,
+#modalLayer .modal-card.desktop-modal .app-bottom-actions .app-back-button:active{
+  transform:translateY(1px);background:#dcecf6;box-shadow:inset 0 1px 3px rgba(15,65,99,.12)
+}
+#modalLayer .modal-card.desktop-modal .app-akses-cari,
+#modalLayer .modal-card.desktop-modal .app-akses-cari-tombol,
+#modalLayer .modal-card.desktop-modal .app-akses-tombol{
+  min-height:34px;border-radius:4px;box-shadow:inset 0 1px #fff,0 1px 2px rgba(24,73,108,.06)
+}
+#modalLayer .modal-card.desktop-modal .app-akses-cari{background:#fff}
+#modalLayer .modal-card.desktop-modal .app-akses-cari-tombol,
+#modalLayer .modal-card.desktop-modal .app-akses-masuk{
+  background:linear-gradient(180deg,#168bd0,#0866a9);box-shadow:inset 0 1px rgba(255,255,255,.25),0 1px 3px rgba(7,82,137,.16)
+}
+#modalLayer .modal-card.desktop-modal .app-canvas-inner .info-card,
+#modalLayer .modal-card.desktop-modal .app-canvas-inner .app-panel-card,
+#modalLayer .modal-card.desktop-modal .app-canvas-inner .repo-item,
+#modalLayer .modal-card.desktop-modal .app-canvas-inner .app-setting{
+  border:1px solid #cbdfea;border-radius:6px;background:linear-gradient(180deg,#fff,#f5faff);
+  box-shadow:0 2px 7px rgba(24,73,108,.045)
+}
+@media(min-width:1200px){
+  #modalLayer .modal-card.desktop-modal .feature-runtime>.builder-toolbar{min-height:52px}
+  #modalLayer .modal-card.desktop-modal .app-bottom-actions{min-height:52px}
+}
+@media(max-width:700px){
+  #modalLayer .modal-card.desktop-modal .app-topline{min-height:46px;padding:6px 9px}
+  #modalLayer .modal-card.desktop-modal .app-akses{min-height:48px;gap:5px;padding:6px 8px}
+  #modalLayer .modal-card.desktop-modal .app-akses-cari{flex:1 1 100%;min-height:32px}
+  #modalLayer .modal-card.desktop-modal .app-akses-cari-tombol,
+  #modalLayer .modal-card.desktop-modal .app-akses-tombol{min-height:31px;padding:0 10px;font-size:9px}
+  #modalLayer .modal-card.desktop-modal .feature-runtime>.builder-toolbar{min-height:42px;padding:5px 8px;gap:8px}
+  #modalLayer .modal-card.desktop-modal .feature-runtime .builder-toolbar .app-logo{width:28px;height:28px;flex-basis:28px}
+  #modalLayer .modal-card.desktop-modal .feature-runtime-status{max-width:42vw;overflow:hidden;text-overflow:ellipsis;font-size:8px}
+  #modalLayer .modal-card.desktop-modal .app-bottom-actions{min-height:44px;padding:4px 8px max(4px,env(safe-area-inset-bottom))}
+  #modalLayer .modal-card.desktop-modal .app-bottom-actions .app-home-button,
+  #modalLayer .modal-card.desktop-modal .app-bottom-actions .app-back-button{min-width:82px;min-height:31px;padding:0 12px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  #modalLayer .modal-card.desktop-modal .app-menu-item{transition:none}
+}
