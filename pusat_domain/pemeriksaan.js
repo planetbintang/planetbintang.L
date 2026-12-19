@@ -60,3 +60,4 @@ let pemasangan=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pemasangan=e;$('pasang').hidden=false;});
 $('pasang').addEventListener('click',async()=>{if(!pemasangan)return;await pemasangan.prompt();pemasangan=null;$('pasang').hidden=true;});
 periksa();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./pekerja.js').catch(()=>{}));
