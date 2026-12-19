@@ -190,7 +190,7 @@ Tanda tangan atau persetujuan:
 
 ## ADDENDUM — PENETAPAN NAMA GRUP DAN HUBUNGAN MEREK
 
-**Nomor dokumen:** PB-LGL-001  
+**Nomor dokumen:** PB VERSI RILIS ELIT  
 **Versi pembaruan:** 1.1  
 **Tanggal:** 19 Desember 2026
 
