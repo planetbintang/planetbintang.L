@@ -266,6 +266,24 @@ function goBackApp(){
  if(previous){openModal(previous.type,previous.name,true);return}
  closeModal();
 }
+function sembunyikanMenuSimbolCentang(){
+ const canvas=$('#appCanvasContent');
+ if(!canvas)return;
+ const sembunyikan=()=>{
+  canvas.querySelectorAll('button,a,[role="button"],[role="menuitem"]').forEach(tombol=>{
+   const simbol=(tombol.textContent||'').replace(/\\s+/g,'').trim();
+   if(['√','✓','✔','☑'].includes(simbol)){
+    tombol.hidden=true;
+    tombol.setAttribute('aria-hidden','true');
+    tombol.classList.add('pb-menu-centang-tersembunyi');
+   }
+  });
+ };
+ sembunyikan();
+ if(canvas._pbMenuCentangObserver)canvas._pbMenuCentangObserver.disconnect();
+ canvas._pbMenuCentangObserver=new MutationObserver(sembunyikan);
+ canvas._pbMenuCentangObserver.observe(canvas,{childList:true,subtree:true,characterData:true});
+}
 function openModal(type,name,restoring=false){
  if(appCurrent&&!restoring)appHistory.push({type:appCurrent.type,name:appCurrent.name});
  if(templates[type])templates[type](name);else templates[type==='security'?'security':'settings']();
@@ -280,6 +298,7 @@ function openModal(type,name,restoring=false){
  $('#appBackButton').onclick=goBackApp;$('#appHomeButton').onclick=()=>{closeModal();};
  document.querySelectorAll('[data-app-view]').forEach(b=>b.onclick=()=>renderAppPanel(b.dataset.appView));
  bindModal();
+ sembunyikanMenuSimbolCentang();
  if(type==='all-apps'){const launch=button=>{const item=apps.find(entry=>entry.id===button.dataset.allApp);if(item)openFeature(item);};modalContent.querySelectorAll('[data-all-app]').forEach(button=>button.onclick=()=>launch(button));const search=$('#allAppsSearch');if(search)search.oninput=()=>{const query=search.value.trim().toLocaleLowerCase('id');modalContent.querySelectorAll('[data-all-app]').forEach(button=>{const item=apps.find(entry=>entry.id===button.dataset.allApp);button.hidden=!!query&&!([item.name,item.meta].join(' ').toLocaleLowerCase('id').includes(query));});};}
  if(type==='fitur')mountPbApplication();
 }
