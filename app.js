@@ -118,10 +118,10 @@ function openModal(type,name,restoring=false){
  appWorkspaceMarkup=modalContent.innerHTML;
  const menu=appMenus[type]||appMenus.default;
  const nav=menu.map(([id,label],i)=>'<button class="app-menu-item '+(i===0?'active':'')+'" data-app-view="'+id+'">'+label+'</button>').join('');
- modalContent.innerHTML='<div class="app-topline"><div class="app-topline-title"><span class="app-topline-mark">PB</span><span><strong>'+title+'</strong><small>planetbintang.L · ruang aplikasi</small></span></div></div><nav class="app-local-menu" aria-label="Menu aplikasi">'+nav+'</nav><div class="app-canvas"><div class="app-canvas-inner" id="appCanvasContent">'+appWorkspaceMarkup+'</div></div><button class="app-back-button" id="appBackButton" type="button">Kembali</button>';
+ modalContent.innerHTML='<div class="app-topline"><div class="app-topline-title"><span class="app-topline-mark">PB</span><span><strong>'+title+'</strong><small>planetbintang.L · ruang aplikasi</small></span></div></div><nav class="app-local-menu" aria-label="Menu aplikasi">'+nav+'</nav><div class="app-canvas"><div class="app-canvas-inner" id="appCanvasContent">'+appWorkspaceMarkup+'</div></div><div class="app-bottom-actions"><button class="app-home-button" id="appHomeButton" type="button">PEBE</button><button class="app-back-button" id="appBackButton" type="button">Kembali</button></div>';
  modalLayer.hidden=false;document.body.style.overflow='hidden';modalCard.classList.add('desktop-modal');
  if(document.documentElement.requestFullscreen&&!document.fullscreenElement&&window.matchMedia('(min-width: 701px)').matches)document.documentElement.requestFullscreen().catch(()=>{});
- $('#appBackButton').onclick=goBackApp;
+ $('#appBackButton').onclick=goBackApp;$('#appHomeButton').onclick=()=>{closeModal();};
  document.querySelectorAll('[data-app-view]').forEach(b=>b.onclick=()=>renderAppPanel(b.dataset.appView));
  bindModal();
  if(type==='fitur')mountPbApplication();
