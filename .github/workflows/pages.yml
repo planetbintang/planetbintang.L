@@ -83,9 +83,6 @@ jobs:
             echo "Folder publikasi kosong."
             exit 1
           fi
-          if [[ "$sumber" == "." ]]; then
-            sed -i '/<script src="app.js"><\/script>/a\  <script src="./integrasi_chatgpt/peluncur.js" defer></script>' hasil_publikasi/index.html
-          fi
           echo "Folder publikasi aktif: $sumber"
       - name: Unggah hasil publikasi
         uses: actions/upload-pages-artifact@v3
