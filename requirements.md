@@ -1,6 +1,6 @@
 # Requirements — planetbintang/.L
 
-- Tampilkan desktop shell yang sangat mirip dengan referensi V OS Indonesia: latar biru bercahaya, ikon status kanan atas, sidebar launcher kiri, search bar, grid aplikasi, dan tombol pengaturan.
+- Tampilkan desktop shell yang sangat mirip dengan referensi √ OS Indonesia: latar biru bercahaya, ikon status kanan atas, sidebar launcher kiri, search bar, grid aplikasi, dan tombol pengaturan.
 - Sidebar harus memiliki tab fungsional: Aplikasi, Desktop, Integrasi, Keamanan, Terminal, dan File Manager.
 - Semua kartu aplikasi utama membuka modal/workspace masing-masing, dengan konten yang relevan dan ukuran teks yang menyesuaikan isi.
 - Pencarian global mencari aplikasi, folder, dokumen, aksi sistem, dan isi AI demo.
