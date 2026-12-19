@@ -181,7 +181,7 @@ window.addEventListener('message',event=>{
    if(data.jenis==='storage:clear')pbReadStorage(namespace).forEach(entry=>localStorage.removeItem(namespace+entry[0]));
  }catch(error){console.warn('PB:// penyimpanan aplikasi:',error);}
  if(data.jenis==='aktivitas'&&typeof saveActivity==='function')saveActivity(String(data.app||'Aplikasi').slice(0,100),String(data.output||'').slice(0,20000));
- if(data.jenis==='navigasi'&&typeof data.alamat==='string'&&/^pb:\/\//i.test(data.alamat)&&parsePbAddress(data.alamat))openInternalAddress(data.alamat);
+ if(data.jenis==='navigasi'&&activeFeature?.id==='planet'&&typeof data.alamat==='string'&&/^pb:\/\//i.test(data.alamat)&&parsePbAddress(data.alamat))openInternalAddress(data.alamat);
  if(data.jenis==='tutup')closeModal();
 });
 function openFeature(item){activeFeature=item;openModal('fitur',item.name);}
