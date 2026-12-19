@@ -271,7 +271,7 @@ function sembunyikanMenuSimbolCentang(){
  if(!canvas)return;
  const sembunyikan=()=>{
   canvas.querySelectorAll('button,a,[role="button"],[role="menuitem"]').forEach(tombol=>{
-   const simbol=(tombol.textContent||'').replace(/\\s+/g,'').trim();
+   const simbol=(tombol.textContent||'').replace(/\s+/g,'').trim();
    if(['√','✓','✔','☑'].includes(simbol)){
     tombol.hidden=true;
     tombol.setAttribute('aria-hidden','true');
