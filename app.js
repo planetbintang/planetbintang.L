@@ -23,6 +23,7 @@ function renderApps(list=apps){grid.innerHTML=list.map(a=>`<button class="app-ca
 let activeFeature=null;
 const pbApplicationAliases={
  planet:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/control-panel/index.html'},
+ planetbintang:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/control-panel/index.html'},
  galeri:{owner:'planetbintang',repo:'planetbintang.github.io',path:'galeri/admin.html'},
  perpustakaan:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/markdown/index.html'},
  osmedia:{owner:'planetbintang',repo:'planetbintang.github.io',path:'osmedia/index.html'},
@@ -32,7 +33,7 @@ const pbApplicationAliases={
  aireber:{owner:'planetbintang',repo:'planetbintang.github.io',path:'aireber/index.html'},
  aircloud:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/backup-center/index.html'},
  ptlelektronik:{owner:'planetbintang',repo:'planetbintang.io',path:'apps/api-client/index.html'},
- vendordomain:{owner:'planetbintang',repo:'planetbintang.github.io',path:'vendordomain/index.html'},
+ vendordomain:{owner:'planetbintang',repo:'planetbintang.github.io',path:'vendordomain/dashboard/index.html'},
  pusat_domain:{owner:'planetbintang',repo:'planetbintang.io',path:'pusat_domain/index.html'}
 };
 function parsePbAddress(uri){
@@ -40,7 +41,8 @@ function parsePbAddress(uri){
  if(!value)return null;
  const parts=value.split('/').filter(Boolean).map(part=>{try{return decodeURIComponent(part)}catch(_){return part}});
  let parsed;
- if(parts[0]==='planetbintang'||parts[0]==='github'){
+ if(parts.length===1&&pbApplicationAliases[parts[0]])parsed={...pbApplicationAliases[parts[0]]};
+ else if(parts[0]==='planetbintang'||parts[0]==='github'){
    parsed={owner:parts[0],repo:parts[1]||'',path:parts.slice(2).join('/')||'index.html'};
  }else{
    const alias=pbApplicationAliases[parts[0]];
@@ -60,33 +62,60 @@ const pbRuntimeCache=new Map();
 let pbRuntimeGeneration=0;
 function pbRuntimeSource(address){
  const parsed=parsePbAddress(address);
- if(!parsed)throw new Error('Alamat PB:// tidak sah. Gunakan pb://planetbintang/nama_repositori/berkas.');
- const page=pbPageUrl(parsed);
- return {parsed,page};
+ if(!parsed)throw new Error('Alamat PB:// tidak sah. Gunakan pb://nama_repositori/jalur/berkas atau pb://pemilik/nama_repositori/jalur/berkas.');
+ return {parsed,page:pbPageUrl(parsed)};
+}
+async function pbFetchWithTimeout(url,options={},timeout=14000){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
+ try{return await fetch(url,{...options,signal:controller.signal});}
+ finally{clearTimeout(timer);}
+}
+async function pbFetchRetry(url,options={},attempts=2){
+ let lastError;
+ for(let attempt=0;attempt<attempts;attempt++){
+   try{
+     const response=await pbFetchWithTimeout(url,options);
+     if(response.ok||response.status===404||response.status===403)return response;
+     lastError=new Error('Permintaan sumber mengembalikan status '+response.status+'.');
+   }catch(error){lastError=error;}
+   if(attempt+1<attempts)await new Promise(resolve=>setTimeout(resolve,350*(attempt+1)));
+ }
+ throw lastError||new Error('Sumber aplikasi tidak dapat dijangkau.');
 }
 async function pbFetchDocument(address){
  const {parsed,page}=pbRuntimeSource(address);
  const cacheKey=parsed.owner+'/'+parsed.repo+'/'+parsed.path;
- if(pbRuntimeCache.has(cacheKey))return pbRuntimeCache.get(cacheKey);
- let html='',base=page.substring(0,page.lastIndexOf('/')+1),pageError=null;
+ const cached=pbRuntimeCache.get(cacheKey);
+ if(cached&&Date.now()-cached.savedAt<45000)return cached.value;
+ let html='',base=page.substring(0,page.lastIndexOf('/')+1),pageError=null,sourceType='GitHub Pages';
  try{
-   const response=await fetch(page,{headers:{Accept:'text/html'},cache:'no-store'});
-   if(response.ok){html=await response.text();}
+   const response=await pbFetchRetry(page,{headers:{Accept:'text/html'},cache:'no-store'});
+   if(response.ok)html=await response.text();
    else pageError=new Error('GitHub Pages mengembalikan status '+response.status+'.');
  }catch(error){pageError=error;}
  if(!html){
+   sourceType='GitHub Raw';
    const api='https://api.github.com/repos/'+encodeURIComponent(parsed.owner)+'/'+encodeURIComponent(parsed.repo);
-   const meta=await fetch(api,{headers:{Accept:'application/vnd.github+json'}});
+   const meta=await pbFetchRetry(api,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
    if(!meta.ok)throw new Error('Repositori '+parsed.owner+'/'+parsed.repo+' tidak dapat diakses. '+(pageError?.message||''));
    const repoInfo=await meta.json(),branch=repoInfo.default_branch||'main';
-   const raw='https://raw.githubusercontent.com/'+parsed.owner+'/'+parsed.repo+'/'+encodeURIComponent(branch)+'/'+parsed.path.split('/').map(encodeURIComponent).join('/');
-   const response=await fetch(raw,{headers:{Accept:'text/html'},cache:'no-store'});
+   const raw='https://raw.githubusercontent.com/'+parsed.owner+'/'+parsed.repo+'/'+branch.split('/').map(encodeURIComponent).join('/')+'/'+parsed.path.split('/').map(encodeURIComponent).join('/');
+   const response=await pbFetchRetry(raw,{headers:{Accept:'text/html'},cache:'no-store'});
    if(!response.ok)throw new Error('Berkas '+parsed.path+' tidak ditemukan pada cabang '+branch+'.');
    html=await response.text();base=raw.substring(0,raw.lastIndexOf('/')+1);
  }
- if(!/^\s*(?:<!doctype html|<html|<head|<body)/i.test(html))throw new Error('Sumber PB:// bukan dokumen HTML yang dapat dijalankan.');
- const result={html,base,page,repo:parsed.owner+'/'+parsed.repo};
- pbRuntimeCache.set(cacheKey,result);return result;
+ if(!/^\s*(?:<!doctype html|<html|<head|<body)/i.test(html))throw new Error('Sumber PB:// bukan dokumen HTML. Berkas harus berupa halaman HTML yang dapat dirender.');
+ const value={html,base,page,repo:parsed.owner+'/'+parsed.repo,sourceType};
+ pbRuntimeCache.set(cacheKey,{value,savedAt:Date.now()});return value;
+}
+function pbStorageNamespace(item){
+ const parsed=parsePbAddress(item.route);
+ return 'pb.runtime.'+[parsed?.owner||'planetbintang',parsed?.repo||'aplikasi',parsed?.path||item.id].join('.')+'.';
+}
+function pbReadStorage(namespace){
+ const entries=[];
+ try{for(let index=0;index<localStorage.length;index++){const key=localStorage.key(index);if(key&&key.startsWith(namespace))entries.push([key.slice(namespace.length),localStorage.getItem(key)]);}}catch(_){}
+ return entries;
 }
 function mountPbApplication(){
  const root=$('#pbNativeRoot');if(!root||!activeFeature)return;
@@ -99,29 +128,29 @@ function mountPbApplication(){
    if(generation!==pbRuntimeGeneration||!root.isConnected||!appCurrent||appCurrent.type!=='fitur')return;
    const parsed=new DOMParser().parseFromString(source.html.replace(/window\.parent\.saveActivity/g,'window.saveActivity').replace(/\bparent\.saveActivity/g,'window.saveActivity'),'text/html');
    if(!parsed.head){const head=parsed.createElement('head');parsed.documentElement.prepend(head);}
-   parsed.querySelectorAll('base').forEach(node=>node.remove());
-   const base=parsed.createElement('base');base.href=source.base;parsed.head.prepend(base);
+   parsed.querySelectorAll('base,meta[http-equiv="refresh"]').forEach(node=>node.remove());
    const csp=parsed.createElement('meta');csp.httpEquiv='Content-Security-Policy';
    csp.content="default-src https: data: blob:; script-src https: 'unsafe-inline' 'unsafe-eval' blob:; style-src https: 'unsafe-inline'; img-src https: data: blob:; font-src https: data:; connect-src https:; media-src https: data: blob:; frame-src https:; object-src 'none'; base-uri https:; form-action https:;";
    parsed.head.prepend(csp);
+   const base=parsed.createElement('base');base.href=source.base;parsed.head.insertBefore(base,csp.nextSibling);
+   const namespace=pbStorageNamespace(item),snapshot=JSON.stringify(pbReadStorage(namespace)).replace(/</g,'\\u003c');
    const bridge=parsed.createElement('script');
-   bridge.textContent="(()=>{'use strict';const kirim=(jenis,data={})=>window.parent.postMessage({kanal:'PB://',jenis,...data},'*');window.saveActivity=(app,output)=>kirim('aktivitas',{app:String(app||'Aplikasi').slice(0,100),output:String(output||'').slice(0,20000)});window.PB={navigate:alamat=>kirim('navigasi',{alamat:String(alamat||'')}),close:()=>kirim('tutup')};document.addEventListener('click',event=>{const tautan=event.target.closest('a[href]');if(tautan&&/^pb:\/\//i.test(tautan.getAttribute('href')||'')){event.preventDefault();kirim('navigasi',{alamat:tautan.getAttribute('href')});}},true);})();";
-   parsed.head.insertBefore(bridge,parsed.head.children[1]||null);
+   bridge.textContent="(()=>{'use strict';const canal='PB://',prefijo="+JSON.stringify(namespace)+",inicial="+snapshot+";const enviar=(tipo,datos={})=>window.parent.postMessage({canal,jenis:tipo,...datos},'*');const datos=new Map(inicial);const almacenamiento={get length(){return datos.size},key:i=>Array.from(datos.keys())[i]??null,getItem:k=>datos.has(String(k))?datos.get(String(k)):null,setItem:(k,v)=>{k=String(k);v=String(v);if(k.length>200||v.length>200000)throw new DOMException('Ukuran penyimpanan aplikasi melebihi batas.','QuotaExceededError');datos.set(k,v);enviar('storage:set',{key:k,value:v});},removeItem:k=>{k=String(k);datos.delete(k);enviar('storage:remove',{key:k});},clear:()=>{datos.clear();enviar('storage:clear');}};try{Object.defineProperty(window,'localStorage',{configurable:true,value:penyimpanan=penyimpanan||penyimpanan});}catch(_){};})();";
+   bridge.textContent=bridge.textContent.replace("const canal='PB://',prefijo="+JSON.stringify(namespace)+",inicial="+snapshot+";","const kanal='PB://',prefijo="+JSON.stringify(namespace)+",inicial="+snapshot+";");
+   bridge.textContent=bridge.textContent.replace("try{Object.defineProperty(window,'localStorage',{configurable:true,value:penyimpanan=penyimpanan||penyimpanan});}catch(_){};})();","try{Object.defineProperty(window,'localStorage',{configurable:true,value:penyimpanan});}catch(_){};try{Object.defineProperty(window,'sessionStorage',{configurable:true,value:new MapStorage()});}catch(_){};function MapStorage(){const m=new Map();return {get length(){return m.size},key:i=>Array.from(m.keys())[i]??null,getItem:k=>m.get(String(k))??null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear()};}window.PB={navigate:alamat=>enviar('navigasi',{alamat:String(alamat||'')}),close:()=>enviar('tutup'),storage:penyimpanan};window.saveActivity=(app,output)=>enviar('aktivitas',{app:String(app||'Aplikasi').slice(0,100),output:String(output||'').slice(0,20000)});document.addEventListener('click',event=>{const tautan=event.target.closest('a[href]');if(tautan&&/^pb:\\/\\//i.test(tautan.getAttribute('href')||'')){event.preventDefault();enviar('navigasi',{alamat:tautan.getAttribute('href')});}},true);})();");
    const frame=document.createElement('iframe');frame.className='pb-native-frame';
    frame.title='Kontainer aplikasi '+item.name;
    frame.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups allow-downloads');
-   frame.setAttribute('referrerpolicy','no-referrer');
-   frame.setAttribute('loading','eager');
+   frame.setAttribute('referrerpolicy','no-referrer');frame.setAttribute('loading','eager');
+   frame.addEventListener('load',()=>{if(generation===pbRuntimeGeneration&&status)status.textContent='Aplikasi aktif · '+source.repo+' · '+source.sourceType+' · kontainer terisolasi.';},{once:true});
    frame.srcdoc='<!doctype html>'+parsed.documentElement.outerHTML;
-   root.replaceChildren(frame);
-   window.__pbActiveFrame=frame;
-   if(status)status.textContent='Aplikasi aktif · '+source.repo+' · '+source.page+' · kontainer terisolasi.';
+   root.replaceChildren(frame);window.__pbActiveFrame=frame;
  }).catch(error=>{
    if(generation!==pbRuntimeGeneration||!root.isConnected)return;
    const panel=document.createElement('section');panel.className='pb-runtime-error';
    const title=document.createElement('strong');title.textContent='Aplikasi tidak dapat dimuat';
    const detail=document.createElement('p');detail.textContent=String(error.message||error);
-   const note=document.createElement('small');note.textContent='Periksa repositori publik, berkas index.html, cabang publikasi, dan ketersediaan GitHub Pages.';
+   const note=document.createElement('small');note.textContent='Periksa alamat PB://, akses repositori, nama cabang, berkas HTML, dan ketersediaan jaringan.';
    panel.append(title,detail,note);root.replaceChildren(panel);
    if(status)status.textContent='PB:// gagal mengambil sumber aplikasi.';
  });
@@ -129,9 +158,14 @@ function mountPbApplication(){
 window.addEventListener('message',event=>{
  const frame=window.__pbActiveFrame;
  if(!frame||event.source!==frame.contentWindow||!event.data||event.data.kanal!=='PB://')return;
- const data=event.data;
+ const data=event.data,namespace=pbStorageNamespace(activeFeature||{route:'pb://planetbintang',id:'planet'});
+ try{
+   if(data.jenis==='storage:set'&&typeof data.key==='string'&&data.key.length<=200&&typeof data.value==='string'&&data.value.length<=200000)localStorage.setItem(namespace+data.key,data.value);
+   if(data.jenis==='storage:remove'&&typeof data.key==='string'&&data.key.length<=200)localStorage.removeItem(namespace+data.key);
+   if(data.jenis==='storage:clear')pbReadStorage(namespace).forEach(entry=>localStorage.removeItem(namespace+entry[0]));
+ }catch(error){console.warn('PB:// penyimpanan aplikasi:',error);}
  if(data.jenis==='aktivitas'&&typeof saveActivity==='function')saveActivity(String(data.app||'Aplikasi').slice(0,100),String(data.output||'').slice(0,20000));
- if(data.jenis==='navigasi'&&typeof data.alamat==='string'&&/^pb:\/\//i.test(data.alamat))openInternalAddress(data.alamat);
+ if(data.jenis==='navigasi'&&typeof data.alamat==='string'&&/^pb:\/\//i.test(data.alamat)&&parsePbAddress(data.alamat))openInternalAddress(data.alamat);
  if(data.jenis==='tutup')closeModal();
 });
 function openFeature(item){activeFeature=item;openModal('fitur',item.name);}
