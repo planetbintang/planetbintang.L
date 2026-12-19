@@ -78,3 +78,11 @@
  .app-menu-item{padding:0 9px}
 }
 @media(prefers-reduced-motion:reduce){.app-back-button,.app-menu-item{transition:none}}
+
+/* Lapisan runtime fitur PlanetBintang */
+.feature-runtime{display:flex;flex-direction:column;gap:12px;min-height:100%}
+.feature-runtime-frame{display:block;width:100%;height:min(68vh,780px);min-height:420px;border:1px solid #b9d7eb;border-radius:9px;background:#fff}
+.feature-runtime-status{flex:0 0 auto}
+.feature-layer-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:9px}
+.feature-layer-list .repo-item{width:100%;text-align:left}
+@media(max-width:700px){.feature-runtime-frame{height:62vh;min-height:360px}}
