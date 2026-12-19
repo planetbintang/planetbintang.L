@@ -4,7 +4,7 @@ const akar=process.cwd();
 const wajib=[
  'CNAME','index.html','manifest.webmanifest','robots.txt','sitemap.xml','404.html',
  'pusat_domain/index.html','pusat_domain/gaya.css','pusat_domain/pemeriksaan.js',
- 'pusat_domain/manifest.webmanifest','.planetbintang/domain/konfigurasi_domain.js',
+ 'pusat_domain/manifest.webmanifest','pusat_domain/ikon.svg','pusat_domain/pekerja.js','.planetbintang/domain/konfigurasi_domain.js',
  '.planetbintang/domain/mesin_domain.js','.planetbintang/domain/panduan_dns.md',
  '.well-known/security.txt'
 ];
