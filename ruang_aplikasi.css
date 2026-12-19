@@ -133,3 +133,8 @@
 }
 @media(max-width:380px){.app-menu-item{padding:0 6px;font-size:8px}.app-back-button{font-size:8px;padding:0 7px}}
 @media(prefers-reduced-motion:reduce){.pb-runtime-orbit{animation:none}}
+
+
+/* Tombol kembali berada di tengah bagian bawah ruang aplikasi */
+#modalLayer .modal-card.desktop-modal>.modal-content>.app-back-button{align-self:center;flex:0 0 auto;margin:8px auto max(12px,env(safe-area-inset-bottom));min-width:104px;min-height:36px;padding:0 18px;gap:0;font-size:11px;letter-spacing:.02em}
+#modalLayer .modal-card.desktop-modal>.modal-content>.app-back-button span{display:none}
