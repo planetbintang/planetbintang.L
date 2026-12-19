@@ -7,12 +7,11 @@ function status(){
  const k=konfigurasi();
  const host=akar.location.hostname.toLowerCase();
  const cocok=host===k.domain||host===k.domainWww;
- const cadangan=host==='planetbintang.github.io';
  return Object.freeze({
   domain:k.domain,
   hostAktif:host,
-  status:cocok?'DOMAIN_KHUSUS_TERBUKA':cadangan?'HALAMAN_CADANGAN_TERBUKA':'HOST_LAIN',
-  cocok:cocok||cadangan,
+  status:cocok?'DOMAIN_KHUSUS_TERBUKA':'HOST_LAIN',
+  cocok:cocok,
   aman:akar.location.protocol==='https:',
   waktu:new Date().toISOString()
  });
@@ -30,7 +29,7 @@ function alamat(input){
  }
  const u=new URL(/^https?:\/\//i.test(nilai)?nilai:'https://'+nilai);
  if(u.protocol!=='https:'||u.username||u.password)throw new Error('Alamat harus menggunakan HTTPS tanpa kredensial.');
- if(u.hostname!==k.domain&&u.hostname!==k.domainWww&&u.hostname!=='planetbintang.github.io')throw new Error('Domain tidak termasuk daftar domain PlanetBintang.');
+ if(u.hostname!==k.domain&&u.hostname!==k.domainWww)throw new Error('Domain tidak termasuk daftar domain PlanetBintang.');
  return u.href;
 }
 function pasangPanel(){
@@ -72,7 +71,6 @@ function pasangPanel(){
   status:s.status,
   https:s.aman,
   alamatUtama:k.alamatUtama,
-  alamatCadangan:k.alamatCadangan,
   dns:k.dns
  },null,2);
  panel.append(judul,keterangan,baris,hasil,rincian);
